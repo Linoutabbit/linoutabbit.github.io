@@ -69,18 +69,30 @@
   --c-rev: #16805B; --c-prof: #0E7C86; --c-wird: #7C55C0;
   --shadow: 0 1px 2px rgb(20 40 30 / .06), 0 12px 32px -14px rgb(20 40 30 / .28);
   --backdrop: rgb(10 20 15 / .42); color-scheme: light; }
-:root[data-look="pure"] { --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F2F4F3; --fg: #18201C; --muted: #6B746F; --line: #E3E7E5;
-  --accent: #1D5B46; --on-accent: #FFFFFF; --brand: #04402F; --gold: #9C7A2A; --good: #2A9460; --on-good: #FFFFFF; --warn: #C7861C; --danger: #C0473B;
-  --c-rev: #2B7A5E; --c-prof: #2F7C84; --c-wird: #7A62B0;
-  --shadow: none; --backdrop: rgb(20 24 22 / .32); color-scheme: light; }
 :root[data-look="dark"] { --bg: #0E1512; --surface: #16201C; --surface-2: #22302A; --fg: #E5EEE9; --muted: #92A39B; --line: #2A3933;
     --accent: #4CBF8D; --on-accent: #08130E; --brand: #0B4A37; --gold: #E1B656; --good: #45D483; --on-good: #06210F; --warn: #F2AE45; --danger: #F2705C;
     --c-rev: #4CBF8D; --c-prof: #4CC3CC; --c-wird: #B594EA;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -14px rgb(0 0 0 / .7);
     --backdrop: rgb(0 0 0 / .6); color-scheme: dark; }
-:root[data-look="pure"] .goal, :root[data-look="pure"] .summary, :root[data-look="pure"] .grid, :root[data-look="pure"] .cal, :root[data-look="pure"] .stat, :root[data-look="pure"] .onb-card { border-color: var(--line); }
-:root[data-look="pure"] .goal.full, :root[data-look="pure"] .goal.low, :root[data-look="pure"] .goal.ok { background: var(--surface); }
-:root[data-look="pure"] .seg, :root[data-look="pure"] .mini-seg { background: var(--surface-2); }
+/* Couleurs « Rose » : s'ajoutent à l'apparence choisie (automatique, clair, sombre). Vert = réussi, rouge = manqué : inchangés. */
+:root[data-palette="rose"], :root[data-palette="rose"][data-look="light"] { --bg: #F7EDF0; --surface: #FFFFFF; --surface-2: #F2E2E7; --fg: #2B1820; --muted: #7B5F6A; --line: #ECD7DE;
+  --accent: #9B3B78; --on-accent: #FFFFFF; --brand: #6D2047; --gold: #A57B2C;
+  --c-rev: #B1477A; --c-prof: #0E7C86; --c-wird: #7C55C0;
+  --shadow: 0 1px 2px rgb(60 20 40 / .06), 0 12px 32px -14px rgb(60 20 40 / .28);
+  --backdrop: rgb(30 10 20 / .42); color-scheme: light; }
+:root[data-palette="rose"][data-look="dark"] { --bg: #171014; --surface: #22181D; --surface-2: #31232A; --fg: #F4E7EC; --muted: #B89EA9; --line: #3D2C34;
+    --accent: #E39AD0; --on-accent: #2B0D22; --brand: #6D2047; --gold: #E1B656;
+    --c-rev: #EC8DB8; --c-prof: #4CC3CC; --c-wird: #B594EA;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -14px rgb(0 0 0 / .7);
+    --backdrop: rgb(0 0 0 / .6); color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="rose"]:not([data-look]) { --bg: #171014; --surface: #22181D; --surface-2: #31232A; --fg: #F4E7EC; --muted: #B89EA9; --line: #3D2C34;
+    --accent: #E39AD0; --on-accent: #2B0D22; --brand: #6D2047; --gold: #E1B656;
+    --c-rev: #EC8DB8; --c-prof: #4CC3CC; --c-wird: #B594EA;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -14px rgb(0 0 0 / .7);
+    --backdrop: rgb(0 0 0 / .6); color-scheme: dark; }
+}
+.pal-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--d); margin-inline-end: 8px; vertical-align: -1px; flex: none; }
 * { box-sizing: border-box; }
 body {
   background: var(--bg); color: var(--fg);
@@ -95,6 +107,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .app { max-width: 520px; margin: 0 auto; padding-block: 12px 60px; display: flex; flex-direction: column; gap: 16px; }
 .ar { font-family: var(--f-ar); direction: rtl; unicode-bidi: isolate; }
 .ar-i { font-family: var(--f-ar); unicode-bidi: isolate; font-size: 1.12em; font-weight: 700; }
+:root[lang="ar"] .ar-i { font-family: inherit; font-size: inherit; font-weight: inherit; }
 .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
 
 /* Brand */
@@ -102,6 +115,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .brand img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 .brand-t { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
 .brand-q { margin: -4px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; text-wrap: balance; }
+.bq-ref { font-family: var(--f-ar); white-space: nowrap; }
+/* Interface arabe : l'ayah se centre sous le titre (arabe | français), pas sous la page */
+.brand.has-q { display: grid; grid-template-columns: auto max-content 1fr auto; column-gap: 10px; row-gap: 2px; align-items: center; }
+.brand.has-q > img { grid-column: 1; grid-row: 1; }
+.brand.has-q > .brand-t { grid-column: 2; grid-row: 1; justify-self: center; }
+.brand.has-q > .icon-btn { grid-column: 4; grid-row: 1; }
+.brand.has-q > .brand-q { grid-column: 2; grid-row: 2; justify-self: center; margin: 0; text-align: center; line-height: 1.45; }
+
 .hij { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .q-ref { font-size: 10.5px; opacity: .8; white-space: nowrap; }
 .q-fr { white-space: nowrap; }
@@ -230,6 +251,17 @@ h2 { margin: 0; font-family: var(--f-display); font-weight: 650; font-size: 18px
 .goal.low { border-color: color-mix(in srgb, var(--danger) 55%, var(--line)); background: color-mix(in srgb, var(--danger) 4%, var(--surface)); }
 .goal.ok { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); }
 .goal.rest { background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+/* prochain passage (jour sans passage) : à part, sous les objectifs, cadre en pointillés */
+.np { margin-top: 18px; }
+.np-box { border: 1.5px dashed var(--line); border-radius: var(--r-card); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.np-sub { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--muted); }
+.np-sub svg { width: 18px; height: 18px; flex: none; }
+.np-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: baseline; gap: 2px 10px; }
+.np-k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.np-v { display: flex; flex-direction: column; align-items: flex-end; text-align: end; }
+.np-v .ar { font-size: 19px; font-weight: 700; line-height: 1.5; }
+.np-v small { font-size: 12.5px; color: var(--muted); }
+.np > .link { margin-top: 8px; }
 .goal-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cat); background: color-mix(in srgb, var(--cat) 13%, transparent); }
 .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cat); }
@@ -241,6 +273,15 @@ h2 { margin: 0; font-family: var(--f-display); font-weight: 650; font-size: 18px
 .hz-now { display: flex; flex-direction: column; gap: 2px; }
 .hz-now .ar { font-size: 30px; line-height: 1.45; font-weight: 700; text-align: right; }
 .hz-now small { font-size: 13px; color: var(--muted); }
+/* début du hizb, en petit, dans la riwaya de l'élève */
+.hz-deb { display: block; margin: 0; font-family: var(--f-ar); font-size: 15px; line-height: 1.75; font-weight: 400; color: var(--muted); text-align: right; }
+.sh-deb { margin: -4px 0 12px; font-size: 16px; }
+.pt-deb { font-family: var(--f-ar); font-size: 13.5px; line-height: 1.6; color: var(--muted); text-align: right; }
+/* date prévue de fin du hifz (onglet Hizb) */
+.summary .eta { margin-top: 4px; font-size: 13px; color: var(--fg); }
+.summary .eta b { font-weight: 600; }
+.summary .eta .ar { font-family: var(--f-ar); font-size: 14px; }
+.summary .eta[lang="ar"] { font-family: var(--f-ar); font-size: 15px; }
 .sub { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .sub > b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .plist { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -558,6 +599,15 @@ textarea.input { height: auto; min-height: 92px; padding: 10px 12px; resize: ver
 .rules li b { display: block; }
 .rules li span.n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--gold) 18%, var(--surface)); color: var(--gold); font-weight: 800; font-size: 13px; }
 .foot { margin: 0; text-align: center; font-size: 12px; color: var(--muted); }
+/* « Nous écrire » */
+.foot-msg { margin-top: 6px; } .foot-msg .link { font-size: 13px; }
+.new-pill { margin-left: 8px; font: 600 10.5px var(--f-body); letter-spacing: .04em; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); padding: 2px 7px; border-radius: 99px; vertical-align: 2px; }
+[dir="rtl"] .new-pill { margin-left: 0; margin-right: 8px; font-family: var(--f-ar); letter-spacing: 0; }
+.msg-done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 18px 6px 6px; }
+.msg-done h2 { margin: 0; }
+.msg-ic { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--good) 16%, var(--surface)); color: var(--good); margin-bottom: 6px; }
+.msg-ic svg { width: 28px; height: 28px; }
+.msg-dua { margin: 0; font-family: var(--f-ar); font-size: 24px; line-height: 1.6; color: var(--fg); }
 
 .toast { position: fixed; z-index: 40; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); background: var(--fg); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow); }
 /* visite guidée */
@@ -571,6 +621,26 @@ textarea.input { height: auto; min-height: 92px; padding: 10px 12px; resize: ver
 .t-foot .t-skip { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14.5px; padding: 10px 4px; text-decoration: underline; }
 .t-foot .btn { min-height: 44px; padding: 0 18px; }
 #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+/* paliers du hifz : fenêtre au centre (lune qui se remplit, couronne pour le Coran entier) */
+.mile-bd { position: fixed; inset: 0; z-index: 35; background: var(--backdrop); display: grid; place-items: center; padding: 20px; animation: fade .18s ease; }
+.mile { width: min(322px, 100%); box-sizing: border-box; background: var(--surface); border-radius: 28px; padding: 22px 22px 20px; box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: mile-in .34s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes mile-in { from { opacity: 0; transform: scale(.92); } }
+.mile-eb { margin: 0; font: 600 15px var(--f-body); color: var(--accent); }
+.mile-eb[lang="ar"] { font-family: var(--f-ar); font-size: 17px; }
+.mile-badge { width: 50px; height: 50px; margin-bottom: -2px; }
+.mile-crown { width: 68px; height: 53px; margin-bottom: -4px; filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--gold) 45%, transparent)); }
+.mile-ring { width: 132px; height: 132px; position: relative; margin: 4px 0 2px; }
+.mile-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.mile-ring .arc { animation: mile-arc 1.1s cubic-bezier(.3, .7, .2, 1) .2s both; }
+@keyframes mile-arc { from { stroke-dasharray: 0 400; } }
+.mile-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.mile-num b { font: 700 34px var(--f-display); color: var(--fg); }
+.mile-num span { font: 500 12px var(--f-body); color: var(--muted); margin-top: 4px; }
+.mile-msg { margin: 0; font-family: var(--f-ar); font-size: 27px; line-height: 1.55; color: var(--fg); text-wrap: balance; }
+.mile-l { display: inline-block; }
+.mile-ok { margin-top: 10px; width: 100%; height: 46px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font: 600 17px var(--f-ar); border: 0; cursor: pointer; }
+.mile.full { background: radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--gold) 16%, var(--surface)), var(--surface) 72%); }
+.mile.full .mile-ring svg { filter: drop-shadow(0 0 9px color-mix(in srgb, var(--gold) 50%, transparent)); }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { transform: translateY(40px); opacity: .4; } }
 @keyframes pop { from { transform: scale(.94); opacity: 0; } }
@@ -622,6 +692,7 @@ h1.fri { color: var(--gold); }
 
 <div id="root"></div>
 <div class="backdrop" id="back" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="mile-bd" id="mile" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -643,6 +714,7 @@ const UNITS = [[1, 'ثمن', 'un huitième'], [2, 'ربع', 'un quart'], [4, 'ن
 const ICON_CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>';
 const ICON_GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 const ICON_X = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 const ICON_CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>';
 const ICON_PREV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>';
 
@@ -718,6 +790,7 @@ function migrate() {
   if (c.pass && c.pass.mode === 'free') { c.pass.mode = 'month'; c.pass.perMonth = c.pass.perMonth || 4; ch = true; }
   if (!c.v2) { c.pivot = c.pivot || c.created; c.created = backStart(c.created); c.v2 = true; ch = true; }
   if (c.wird && c.wird.on && !c.wird.from) { c.wird.from = todayKey(); ch = true; }
+  if (S.meta && S.meta.look === 'pure') { S.meta = Object.assign({}, S.meta, { look: 'light' }); ch = true; }   /* « Épuré » retiré : passe en Clair */
   return ch;
 }
 if (migrate()) save();
@@ -835,8 +908,9 @@ const tahOf = d => (S.log[d] && S.log[d].tah) || 0;
 /* a répondu « Non » pour تعاهدوا : pas de rond, et le jour J est un jour normal (sauf s'il indique y avoir participé) */
 const tahOut = () => !!(C().civ === 'no' || !(C().pass.on || C().rev.on) || (C().tah && C().tah.join === 'no'));
 const tahV = d => tahOf(d) || (tahOut() ? -1 : 0);
+/* le jour de تعاهدوا, les passages sont suspendus pour les inscrits du Dar Coran seulement */
 function isPassDay(d) {
-  const p = C().pass; if (!p.on || p.mode !== 'fixed' || isTahDay(d)) return false;
+  const p = C().pass; if (!p.on || p.mode !== 'fixed' || (isTahDay(d) && C().civ !== 'no')) return false;
   const mv = S.moves || [];
   if (mv.some(m => m.to === d)) return true;
   if (mv.some(m => m.from === d)) return false;
@@ -956,31 +1030,77 @@ function ringSvg(score, size, w, color) {
 const pct = s => s == null ? '—' : Math.round(s * 100) + '%';
 const rateRow = (attrs, sel, small) => `<div class="rate${small ? ' sm' : ''}">${Array.from({ length: 10 }, (_, i) => i + 1).map(s => `<button type="button" class="${sel === s ? 'on ' + lvl(s) : ''}" ${attrs} data-s="${s}" aria-label="Note ${s} sur 10" aria-pressed="${sel === s}">${s}</button>`).join('')}</div>`;
 const wordmark = lg => `<span class="wm${lg ? ' lg' : ''}" dir="ltr" role="img" aria-label="لِنُثَبِّتَ, Linoutabbit"><span class="wm-ar" lang="ar" aria-hidden="true">لـنـثـــبّت</span><span class="wm-sep" aria-hidden="true"></span><span class="wm-la" aria-hidden="true">Linoutabbit</span></span>`;
-function applyLook() { const v = S.meta && S.meta.look; if (v && v !== 'auto') document.documentElement.setAttribute('data-look', v); else document.documentElement.removeAttribute('data-look'); }
+function applyLook() { const v = S.meta && S.meta.look; if (v && v !== 'auto') document.documentElement.setAttribute('data-look', v); else document.documentElement.removeAttribute('data-look');
+  const pal = (V.onb && V.onb.a && V.onb.a.pal) || (S.meta && S.meta.pal);
+  if (pal === 'rose') document.documentElement.setAttribute('data-palette', 'rose'); else document.documentElement.removeAttribute('data-palette');
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', pal === 'rose' ? '#6D2047' : '#0F4D3A'); }
+const BQ_AR = '<span class="bq-l1" lang="ar" dir="rtl"><span class="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span> <span class="bq-ref" data-notr>الفرقان : 32</span></span>';   /* ayah + référence, interface arabe */
+const PAL = [['green', 'Vert', '#0F5A43'], ['rose', 'Rose', '#B1477A']];
+const palDot = c => `<i class="pal-dot" style="--d:${c}" aria-hidden="true"></i>`;
 let toastT;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2600); }
-function celebrate() {
+function celebrate(big) {
   try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   const old = document.getElementById('confetti'); if (old) old.remove();
   const cv = document.createElement('canvas'); cv.id = 'confetti'; document.body.appendChild(cv);
   const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr; const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-  const cols = ['#1E9E57', '#C9A24A', '#0E7C86', '#D2830F', '#F6F1E4'];
-  const ps = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .3, vx: (Math.random() - .5) * 11, vy: -Math.random() * 12 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const cols = big ? ['#C9A24A', '#E3C277', '#A57B2C', '#F6F1E4', '#C9A24A', document.documentElement.dataset.palette === 'rose' ? '#B1477A' : '#1E9E57'] : ['#1E9E57', '#C9A24A', '#0E7C86', '#D2830F', '#F6F1E4'], dur = big ? 3000 : 1900;
+  const ps = Array.from({ length: big ? 240 : 140 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .3, vx: (Math.random() - .5) * 11, vy: -Math.random() * 12 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
   const t0 = performance.now();
   (function frame(now) {
     const el = now - t0; ctx.clearRect(0, 0, W, H);
-    ps.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - el / 1900); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
-    if (el < 1900) requestAnimationFrame(frame); else cv.remove();
+    ps.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - el / dur); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (el < dur) requestAnimationFrame(frame); else cv.remove();
   })(t0);
 }
 function withCelebrate(d, fn) {
   const was = dayStatus(d) === 'full'; fn();
   if (d <= todayKey() && !was && dayStatus(d) === 'full') { celebrate(); toast('Journée réussie, بارك الله فيك !'); }
 }
+/* ---------- paliers du hifz (1re khatma) ----------
+   Petite fête à chaque hizb appris en enregistrant un passage ; fenêtre au centre aux paliers du Coran.
+   On compare juste avant / juste après l'enregistrement : rien pour les hizb déclarés (questionnaire, « hizb déjà appris »).
+   Chaque fête ne passe qu'une fois (S.meta.hzCel : hizb fêtés, S.meta.mileTop : dernier palier montré). */
+const MILES = [10, 15, 20, 30, 40, 45, 50, 60];
+const MILE_AR = { 10: 'سدس', 15: 'ربع', 20: 'ثلث', 30: 'نصف', 40: 'ثلثا', 45: 'ثلاثة أرباع', 50: 'خمسة أسداس' };
+/* deux morceaux qui ne se coupent pas : si ça ne tient pas sur une ligne, « هنيئًا لك » passe dessous */
+const mileMsg = m => `<span class="mile-l">${m >= 60 ? 'أتممت حفظ كتاب الله،' : `معك ${MILE_AR[m]} القرآن،`}</span> <span class="mile-l">هنيئًا لك</span>`;
+const hizbSnap = () => isK1() ? { n: Math.floor(learned8() / 8), pool: poolList().slice() } : null;
+function hizbFete(d, b) {
+  if (!b || !isK1() || d > todayKey()) return false;
+  const a = hizbSnap(), cel = S.meta.hzCel || [], top = S.meta.mileTop || 0;
+  const fresh = a.pool.filter(h => !b.pool.includes(h) && !cel.includes(h)), from = Math.max(b.n, top), m = MILES.filter(x => x > from && x <= a.n).pop();
+  if (!fresh.length && !m) return false;
+  S.meta = Object.assign({}, S.meta, { hzCel: cel.concat(fresh), mileTop: m || top }); save();
+  if (m) { $('#toast').hidden = true; celebrate(m >= 60); showMile(m); return true; }
+  /* le hizb le plus avancé dans le sens du hifz */
+  const h = fresh.slice().sort((x, y) => C().dir === 'desc' ? y - x : x - y).pop();
+  celebrate(); toast(`Hizb ${h} appris, بارك الله فيك !`); return true;
+}
+/* lune éclairée à droite, comme le hilal du début de mois : elle se remplit avec la part du Coran apprise */
+function mileMoon(f) {
+  const r = 13.5, rx = (Math.abs(1 - 2 * f) * r).toFixed(2);
+  return `<svg class="mile-badge" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" style="fill: color-mix(in srgb, var(--gold) 10%, var(--surface)); stroke: var(--gold)" stroke-width="2"/><circle cx="24" cy="24" r="${r}" style="fill: color-mix(in srgb, var(--gold) 22%, var(--surface))"/><path d="M24 ${24 - r}A${r} ${r} 0 0 1 24 ${24 + r}A${rx} ${r} 0 0 ${f < .5 ? 0 : 1} 24 ${24 - r}Z" style="fill: var(--gold)"/></svg>`;
+}
+const MILE_CROWN = `<svg class="mile-crown" viewBox="0 0 64 50" aria-hidden="true"><defs><linearGradient id="mile-cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DE97"/><stop offset="1" stop-color="#B8892F"/></linearGradient></defs><path d="M11 39 L7 16 L20.5 26.5 L32 9 L43.5 26.5 L57 16 L53 39 Z" fill="url(#mile-cg)" stroke="#8E6A22" stroke-width="1.6" stroke-linejoin="round"/><rect x="9.5" y="38" width="45" height="8" rx="2.6" fill="url(#mile-cg)" stroke="#8E6A22" stroke-width="1.6"/><circle cx="7" cy="15" r="3.3" fill="#FBF6EA" stroke="#8E6A22" stroke-width="1.2"/><circle cx="32" cy="7.6" r="3.8" fill="#FBF6EA" stroke="#8E6A22" stroke-width="1.2"/><circle cx="57" cy="15" r="3.3" fill="#FBF6EA" stroke="#8E6A22" stroke-width="1.2"/><path d="M32 20 l3.2 5.2 -3.2 5.2 -3.2 -5.2z" fill="#FBF6EA" opacity=".9"/><circle cx="21" cy="42" r="2.1" fill="#1E9E57"/><path d="M32 39.3 l2.7 2.7 -2.7 2.7 -2.7 -2.7z" fill="#B1477A"/><circle cx="43" cy="42" r="2.1" fill="#0E7C86"/></svg>`;
+function showMile(m) {
+  const ar = LANG === 'ar', full = m >= 60, r = 56, c = 2 * Math.PI * r;
+  const ticks = MILES.slice(0, -1).map(x => { const t = x / 60 * 2 * Math.PI; return `<circle cx="${(66 + r * Math.cos(t)).toFixed(1)}" cy="${(66 + r * Math.sin(t)).toFixed(1)}" r="2.2" fill="var(--surface)" opacity=".9"/>`; }).join('');
+  const el = $('#mile');
+  el.innerHTML = `<div class="mile${full ? ' full' : ''}" role="dialog" aria-modal="true" aria-labelledby="mile-msg">
+    ${full ? MILE_CROWN : mileMoon(m / 60)}
+    ${ar ? `<p class="mile-eb" lang="ar" data-notr>حفظت ${m} ${m <= 10 ? 'أحزاب' : 'حزبًا'}</p>` : `<p class="mile-eb">${m} hizb appris</p>`}
+    <div class="mile-ring" aria-hidden="true"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle class="arc" cx="66" cy="66" r="${r}" fill="none" stroke="var(--gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${full ? `${c.toFixed(2)} 0` : `${(c * m / 60).toFixed(2)} ${c.toFixed(2)}`}"/>${ticks}</svg><div class="mile-num"><b>${m}</b>${ar ? '<span lang="ar" data-notr>من 60 حزبًا</span>' : '<span>sur 60 hizb</span>'}</div></div>
+    <p class="mile-msg" id="mile-msg" lang="ar" dir="rtl" data-notr>${mileMsg(m)}</p>
+    <button type="button" class="mile-ok" data-act="mile-ok" lang="ar" data-notr>الحمد لله</button></div>`;
+  el.hidden = false; const ok = el.querySelector('.mile-ok'); if (ok) ok.focus({ preventScroll: true });
+}
+function closeMile() { const el = $('#mile'); el.hidden = true; el.innerHTML = ''; }
 
 /* ================= APP RENDER ================= */
 function render() {
+  applyLook();
   if (S.cfg && !V.onb && C().dir === 'desc' && !vmOn() && (C().pass.on || C().rev.on)) { const a = answersFromCfg(); V.onb = { step: steps().findIndex(x => x[0] === 'ou'), a, edit: true, mig: true, err: '' }; }
   if (!S.cfg || V.onb) { renderOnb(); return; }
   const t = todayKey(), k = V.sel, d = parseKey(k);
@@ -1001,8 +1121,8 @@ function render() {
   }).join('');
   const view = V.tab === 'jour' ? dayView() : V.tab === 'semaine' ? weekView() : V.tab === 'mois' ? monthView() : hizbView();
   $('#root').innerHTML = `<div class="app">
-    <div class="brand"><img src="${ICON}" alt=""><div class="brand-t">${wordmark(false)}</div><button type="button" class="icon-btn" data-act="settings" aria-label="Réglages">${ICON_GEAR}</button></div>
-    <p class="brand-q"><span class="ar" lang="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span> <span class="q-ref">— Al-Furqān, 32 —</span> <span class="q-fr">« Pour raffermir ton cœur »</span></p>
+    ${LANG === 'ar' ? `<div class="brand has-q"><img src="${ICON}" alt=""><div class="brand-t">${wordmark(false)}</div><button type="button" class="icon-btn" data-act="settings" aria-label="Réglages">${ICON_GEAR}</button><p class="brand-q">${BQ_AR}</p></div>` : `<div class="brand"><img src="${ICON}" alt=""><div class="brand-t">${wordmark(false)}</div><button type="button" class="icon-btn" data-act="settings" aria-label="Réglages">${ICON_GEAR}</button></div>
+    <p class="brand-q"><span class="ar" lang="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span> <span class="q-ref">— Al-Furqān, 32 —</span> <span class="q-fr">« Pour raffermir ton cœur »</span></p>`}
     <header class="top">
       <div class="top-row"><div><p class="eyebrow"><b>${esc(rel)}</b></p><h1${isFri(k) ? ' class="fri"' : ''}>${esc(cap(fmtLong.format(d)))}</h1>${hij ? `<p class="hij">${esc(hij)}</p>` : ''}</div>
         <div class="rings">${tahHtml}<div class="ring ${st || ''}" aria-label="Progression du jour : ${pct(sc)}">${ringSvg(sc, 56, 6, stColor(st))}<span>${st === 'pause' ? '⏸' : pct(sc)}</span></div></div></div>
@@ -1046,10 +1166,12 @@ function dayView() {
   if (c.wird.on) cards.push(wirdCard(k, future));
   if (kahfObj(k)) cards.push(kahfCard(k, future));
   const fri = isFri(k) && k >= c.created;
-  const ask = fri && k === t && !c.kahf.on && !S.meta.kahfAsked ? kahfAsk() : k === t && !c.stats && !S.meta.statsAsked && S.meta.tourSeen ? statsAsk() : '';
+  const ask = fri && k === t && !c.kahf.on && !S.meta.kahfAsked ? kahfAsk() : k === t && riwDue() ? riwAsk() : k === t && !c.stats && !S.meta.statsAsked && S.meta.tourSeen ? statsAsk() : '';
   return `${fri ? hadithCard(k) : ''}${banners(k)}${win}${ask}<section><div class="sec-head"><h2>Objectifs du jour</h2><span>${os.length ? `${doneN} sur ${os.length} terminés` : ''}</span></div>
-    ${cards.join('') || '<p class="note">Aucun objectif actif. Active-les dans les réglages.</p>'}${tOut && !future && k >= c.created ? `<button type="button" class="link" data-act="tah-did">J'ai participé à ${AR('تعاهدوا')}</button>` : ''}</section>
-    <p class="foot">${statsOn() ? 'Ton suivi reste sur ce téléphone. Seules des statistiques anonymes sont envoyées.' : 'Tes données restent sur ce téléphone, dans ce navigateur.'}</p>`;
+    ${cards.filter(Boolean).join('') || (c.pass.on && !tday ? '<p class="note">Pas d\'objectif aujourd\'hui.</p>' : '<p class="note">Aucun objectif actif. Active-les dans les réglages.</p>')}${tOut && c.civ !== 'no' && !future && k >= c.created ? `<button type="button" class="link" data-act="tah-did">J'ai participé à ${AR('تعاهدوا')}</button>` : ''}</section>
+    ${c.pass.on && !tday ? nextPass(k, future) : ''}
+    <p class="foot">${statsOn() ? 'Ton suivi reste sur ce téléphone. Seules des statistiques anonymes sont envoyées.' : 'Tes données restent sur ce téléphone, dans ce navigateur.'}</p>
+    <p class="foot foot-msg"><button type="button" class="link" data-act="msg-open">Un souci, une idée ? Écris-nous</button></p>`;
 }
 
 /* « hizb 9 et 10 », « 2e moitié du hizb 9, hizb 10 et 1re moitié du hizb 11 » */
@@ -1086,7 +1208,7 @@ function revCard(k, future) {
     if (dayH.length) {
       const big = dayH.length === 1 ? arHalf(dayH[0]) : `<span class="ar" lang="ar">حزب ${hzs.join(' و ')}</span>`;
       const hA = h => hizbFr(h).replace('hizb', 'حزب'), small = LANG === 'ar' ? (done ? `تمّ · ${hA(tot)} اليوم` : cnt ? `تمّ: ${halvesTxt(fait)} · المتبقّي: ${halvesTxt(reste)}` : dayH.length === 1 ? halvesTxt(dayH) : `${hA(dayH.length)} اليوم${dayH[0].half === 2 || dayH[dayH.length - 1].half === 1 ? ' · ' + halvesTxt(dayH) : ''}`) : done ? `Validé · ${hizbFr(tot)} aujourd'hui` : cnt ? `Fait : ${halvesTxt(fait)} · reste : ${halvesTxt(reste)}` : dayH.length === 1 ? frHalf(dayH[0]) : `${hizbFr(dayH.length)} aujourd'hui${dayH[0].half === 2 || dayH[dayH.length - 1].half === 1 ? ' · ' + halvesTxt(dayH) : ''}`;
-      main = `<div class="hz-now">${big}<small>${small}${lag ? ' · reporté, rien n\'est sauté' : ''}</small></div>`;
+      main = `<div class="hz-now">${big}${hzs.slice(0, 2).map(h => debHtml(h, hzs.length > 1)).join('')}<small>${small}${lag ? ' · reporté, rien n\'est sauté' : ''}</small></div>`;
     }
     fulls = [...new Set(fait.filter(h => h.half === 2).map(h => h.hz))];
   }
@@ -1158,15 +1280,22 @@ function weekBar(k) {
   const q = quotaWeek(k); if (!q || q.future) return '';
   return `<div class="wbar ${q.st}" role="img" aria-label="Passages cette semaine : ${q.n} sur ${q.goal}"><small>Passages <b>${quotaTxt(q)}</b></small><div class="seg-b" style="grid-template-columns:repeat(${Math.min(q.goal, 7)},1fr)">${Array.from({ length: Math.min(q.goal, 7) }, (_, i) => `<i class="${i < q.n ? 'on' : ''}"></i>`).join('')}</div></div>`;
 }
+/* jour sans passage (jours fixes) : le prochain passage, à part, sous les objectifs du jour,
+   pour ne pas le confondre avec un objectif du jour */
+function nextPass(k, future) {
+  const c = C(), p = c.pass, t = todayKey();
+  if (!p.on || p.mode !== 'fixed' || isPassDay(k) || passOf(k)) return '';
+  const nd = nextPassDay(k > t ? k : t); if (!nd) return '';
+  const td = tileData(nd), dt = parseKey(nd);
+  const row = (lab, d) => d ? `<div class="np-row"><span class="np-k">${lab}</span><span class="np-v"><span class="ar" lang="ar">${d.ar}</span>${d.deb ? `<span class="hz-deb" lang="ar" dir="rtl" data-notr>${d.deb}…</span>` : ''}<small>${esc(d.sm)}</small></span></div>` : '';
+  const hzs = vmOn() ? [] : [...new Set([td.new && td.new.hz, td.rev && td.rev.hz].filter(Boolean))], pts = []; hzs.forEach(h => (hzRec(h).pts || []).slice(-2).forEach(x => pts.push({ h, t: x.t })));
+  return `<section class="np"><div class="sec-head"><h2>Prochain passage</h2><span>${DOW_LONG[dt.getDay()]} ${esc(fmtDM.format(dt))}</span></div>
+    <div class="np-box"><p class="np-sub">${ICON_CAL}Avec ${TT()} · à préparer</p>${row(isK1() ? 'Nouveau' : 'Suite de la khatma', td.new)}${row('Révision', td.rev)}${pts.length ? `<div class="sub"><b>Points à revoir</b><ul class="pts">${pts.map(x => `<li><span class="ar" lang="ar">حزب ${x.h}</span><span>${esc(x.t)}</span></li>`).join('')}</ul></div>` : ''}</div>
+    ${!future ? `<button type="button" class="link" data-act="pass-open">J'ai eu un passage aujourd'hui quand même</button>` : ''}</section>`;
+}
 function passCard(k, future) {
   const c = C(), p = c.pass, lg = passOf(k), t = todayKey(), mode = p.mode, paused = inPause(k, 'pass');
-  if (mode === 'fixed' && !isPassDay(k) && !lg) {
-    const nd = nextPassDay(k > t ? k : t);
-    if (!nd) return '';
-    const n = daysBetween(k > t ? k : t, nd);
-    return `<article class="goal rest" style="--cat:var(--c-prof)"><div class="goal-top"><span class="chip">Passage avec ${TT()}</span><span class="tag">Prochain : ${n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : DOW_LONG[parseKey(nd).getDay()]}</span></div>
-      <h3>À préparer</h3>${prepBlock(nd, false)}${!future ? `<button type="button" class="link" data-act="pass-open">J'ai eu un passage aujourd'hui quand même</button>` : ''}</article>`;
-  }
+  if (mode === 'fixed' && !isPassDay(k) && !lg) return ''; /* jour sans passage : voir nextPass(), sous les objectifs */
   const wk = weekDays(k).filter(passOf).length;
   let tag, st = '', quotaHint = '';
   if (lg) { tag = '<span class="tag good">Passage fait</span>'; st = 'full'; }
@@ -1214,6 +1343,12 @@ function hadithCard(k) {
     <p class="had-fr">« Celui qui fait ses ablutions en les accomplissant parfaitement, puis vient à la prière du vendredi, s'approche, se tait et écoute, il lui est pardonné ce qui est entre ce vendredi et le suivant, avec trois jours de plus. Et celui qui touche les cailloux a commis une futilité. »</p>
     <div class="had-foot"><span class="had-ref">D'après Abou Hourayra · rapporté par Muslim</span>${read ? `<button type="button" class="had-btn" data-act="had-close">Refermer</button>` : `<button type="button" class="had-btn" data-act="had-read">${ICON_CHECK} J'ai lu</button>`}</div>
   </article>`;
+}
+/* riwaya pas encore choisie (inscrits avant la question) : on la demande une fois, pour le début des hizb */
+const riwDue = () => { const c = C(); return !!c && (c.pass.on || c.rev.on) && !riwOf() && !S.meta.riwAsked && !!S.meta.tourSeen; };
+function riwAsk() {
+  return `<div class="banner kask"><div><b>Ta riwaya ?</b>Pour afficher le début de chaque hizb, comme dans ton mushaf.</div>
+    <div class="kask-acts"><button type="button" class="btn primary" data-act="riw-set" data-v="hafs">Hafs</button><button type="button" class="btn primary" data-act="riw-set" data-v="warsh">Warsh</button><button type="button" class="link" data-act="riw-set" data-v="">Je ne sais pas</button></div></div>`;
 }
 function kahfAsk() {
   return `<div class="banner kask"><div><b>Sourate Al-Kahf chaque vendredi ?</b>Ajoute-la à ton suivi du vendredi. Tu peux la compter comme objectif du jour, ou en bonus, sans rouge.</div>
@@ -1289,7 +1424,7 @@ function monthView() {
 
 /* ---------- Hizb ---------- */
 function tahBanner() {
-  const tn = tahNext(); if (!tn) return '';
+  const tn = tahNext(); if (!tn || tahOut()) return '';
   const { next, n } = tn, N = tahGoal(next);
   let lines;
   if (N) {
@@ -1299,6 +1434,30 @@ function tahBanner() {
     lines = `<small class="main">Objectif ${N} hizb · ${fr(Math.min(P.L, N * 8) / 8)} / ${N} prêts</small><span class="tah-bar"><i style="width:${P.prog * 100}%"></i></span><small>${bits.join(' · ')}</small>`;
   } else lines = `<small class="main">${isK1() ? fmtLearned(learned8()) : '60 hizb'} à réciter d'un coup</small><small>Touche pour fixer ton objectif</small>`;
   return `<button type="button" class="tah" data-act="tah-open"><span class="tah-disc">${n === 0 ? ICON_CHECK : `<b>${n}</b>`}<small lang="ar">تعاهدوا</small></span><span class="tah-l"><span class="tah-h"><span class="ar-t" lang="ar">تَعَاهَدُوا</span>${n === 0 ? "aujourd'hui" : esc(cap(fmtLong.format(parseKey(next))))}</span>${lines}</span></button>`;
+}
+/* date prévue de fin du hifz (1re khatma) : rythme réel des 8 dernières semaines, sinon le plan des passages.
+   Rien si l'élève n'a rien appris depuis 4 semaines, ou si la date dépasse 25 ans. */
+function etaHifz() {
+  if (!isK1()) return null;
+  const c = C(), t = todayKey(), L = learned8(), rest = 480 - L; if (rest <= 0) return null;
+  const from = c.created > addDays(t, -55) ? c.created : addDays(t, -55), days = daysBetween(from, t) + 1;
+  let rate = 0;
+  if (days >= 21) {
+    if (days >= 28 && L - learned8(addDays(t, -27)) <= 0) return null;
+    rate = (L - learned8(from)) / days;
+  } else {
+    const p = c.pass; if (vmOn() || !p.on || !passKinds().includes('new') || !p.unit) return null;
+    const perWeek = p.mode === 'fixed' ? (p.days || []).length : p.mode === 'quota' ? p.perWeek || 0 : (p.perMonth || 0) * 12 / 52;
+    rate = perWeek * p.unit / 7;
+  }
+  if (!(rate > 0)) return null;
+  const n = Math.ceil(rest / rate); return n > 365 * 25 ? null : addDays(t, n);
+}
+function etaLine() {
+  const d = etaHifz(); if (!d) return '';
+  const dt = parseKey(d);
+  return LANG === 'ar' ? `<p class="eta" lang="ar" dir="rtl" data-notr>بهذا الإيقاع، يكتمل حفظك للقرآن نحو <b>${new Intl.DateTimeFormat('ar-u-nu-latn', { month: 'long', year: 'numeric' }).format(dt)}</b>، إن شاء الله</p>`
+    : `<p class="eta">À ce rythme, tu finis le Coran vers <b>${new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(dt)}</b>, <span class="ar" lang="ar">إن شاء الله</span></p>`;
 }
 function hizbView() {
   const dir = C().dir, L8 = learned8(), learned = poolList(), t = todayKey(), e8 = prog8(), vcov = vmOn() && isK1() ? vmCov() : null;
@@ -1322,7 +1481,7 @@ function hizbView() {
   };
   const ringCol = avg == null ? 'var(--accent)' : avg >= 6.5 ? 'var(--good)' : avg >= 4.5 ? 'var(--warn)' : 'var(--danger)';
   return `${tahBanner()}<div class="summary"><div class="ring">${ringSvg(avg == null ? null : avg / 10, 72, 7, ringCol)}<span style="color:${ringCol}">${avg == null ? '—' : fr(avg)}</span></div>
-      <div><h2>Carte des hizb</h2><p>${isK1() ? fmtLearned(L8) + ' appris' : '60 hizb'}${avg != null ? ` · moyenne ${fr(avg)}/10` : ''}</p>${weakN ? `<p class="red">${weakN} hizb à renforcer</p>` : ''}${unrated ? `<p class="small">${unrated} pas encore noté${unrated > 1 ? 's' : ''}</p>` : ''}</div></div>
+      <div><h2>Carte des hizb</h2><p>${isK1() ? fmtLearned(L8) + ' appris' : '60 hizb'}${avg != null ? ` · moyenne ${fr(avg)}/10` : ''}</p>${etaLine()}${weakN ? `<p class="red">${weakN} hizb à renforcer</p>` : ''}${unrated ? `<p class="small">${unrated} pas encore noté${unrated > 1 ? 's' : ''}</p>` : ''}</div></div>
     ${prio.length ? `<section><div class="sec-head"><h2>À renforcer en priorité</h2></div><div class="prio">${prio.map(h => `<button type="button" class="pchip ${lvl(hzScore(h))}" data-act="hz-open" data-hz="${h}"><span class="ar" lang="ar">حزب ${h}</span><b>${hzScore(h) != null ? fr(hzScore(h)) : '–'}/10</b>${stale(h) ? '<small>Pas révisé depuis longtemps</small>' : ''}</button>`).join('')}</div></section>` : ''}
     <section><div class="sec-head"><h2>${showAll ? 'Les 60 hizb' : 'Mes hizb'}</h2>${isK1() ? `<div class="mini-seg" role="group" aria-label="Affichage"><button type="button" data-act="hz-all" data-v="0" aria-pressed="${!V.hzAll}">Appris</button><button type="button" data-act="hz-all" data-v="1" aria-pressed="${!!V.hzAll}">Les 60</button></div>` : ''}</div>
       <div class="hzgrid${showAll ? ' all' : ''}">${order.map(tile).join('')}</div>
@@ -1335,6 +1494,9 @@ function hizbView() {
    Les versets sont repérés par un numéro global (1 = Al-Fatiha 1). Données : versets par sourate,
    premier verset de chaque page (mushaf de Médine, 604 p.) et de chaque hizb, en Hafs et en Warsh. */
 const QD = {"hafs":{"counts":[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6],"pages":[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222],"hz":[1,82,149,210,260,308,386,464,517,581,641,696,751,825,900,955,1042,1125,1201,1269,1328,1390,1479,1557,1649,1726,1803,1952,2030,2128,2215,2349,2484,2596,2674,2812,2876,3043,3215,3303,3386,3491,3564,3630,3733,3933,4090,4174,4265,4349,4511,4601,4706,4902,5105,5178,5242,5448,5673,5949],"total":6236},"names":["الفَاتِحة","البَقَرَة","آل عِمران","النِّسَاء","المَائدة","الأنعَام","الأعرَاف","الأنفَال","التوبَة","يُونس","هُود","يُوسُف","الرَّعد","إبراهِيم","الحِجر","النَّحل","الإسرَاء","الكَهف","مَريَم","طه","الأنبيَاء","الحج","المؤمنُون","النور","الفُرقَان","الشعراء","النَّمل","القَصَص","العَنكبُوت","الرُّوم","لُقمَان","السَّجدة","الأحزَاب","سَبإ","فَاطِر","يسٓ","الصَّافَات","صٓ","الزُّمَر","غَافِر","فُصِّلَت","الشُّورى","الزُّخرُف","الدُّخان","الجاثِية","الأحقَاف","مُحمد","الفَتح","الحُجُرَات","قٓ","الذَّاريَات","الطُّور","النَّجم","القَمَر","الرَّحمٰن","الوَاقِعة","الحدِيد","المُجَادلة","الحَشر","المُمتَحنَة","الصَّف","الجُمعَة","المُنَافِقُونَ","التغَابُن","الطَّلَاق","التَّحرِيم","المُلك","القَلَم","الحَاقة","المَعَارج","نُوح","الجِن","المُزمل","المُدثر","القِيَامة","الإنسَان","المُرسَلات","النَّبَإ","النَّازعَات","عَبَسَ","التَّكوير","الانفِطَار","المُطَففين","الانشِقَاق","البُرُوج","الطَّارق","الأعلى","الغَاشِية","الفَجر","البَلَد","الشَّمس","اللَّيل","الضُّحى","الشَّرح","التِّين","العَلَق","القَدر","البَينَة","الزَّلزَلة","العَاديَات","القَارعَة","التَّكاثُر","العَصر","الهُمَزة","الفِيل","قُرَيش","المَاعُون","الكَوثر","الكافِرون","النَّصر","المَسَد","الإخلَاص","الفَلَق","النَّاس"],"warsh":{"counts":[7,285,200,175,122,167,206,76,130,109,121,111,44,54,99,128,110,105,99,134,111,76,119,62,77,226,95,88,69,59,33,30,73,54,46,82,182,86,72,84,53,50,89,56,36,34,39,29,18,45,60,47,61,55,77,99,28,21,24,13,14,11,11,18,12,12,31,52,52,44,30,28,18,55,39,31,50,40,45,42,29,19,36,25,22,17,19,26,32,20,15,21,11,8,8,20,5,8,9,11,10,8,3,9,5,5,6,3,6,3,5,4,5,6],"pages":[1,8,12,23,31,36,44,55,64,68,76,83,90,95,100,108,112,119,126,133,141,148,152,160,170,176,183,188,193,197,203,208,216,221,225,230,236,239,243,251,254,258,263,266,271,276,281,288,289,293,302,308,315,322,330,338,344,353,362,369,375,383,393,401,408,414,425,433,441,446,450,458,466,473,479,487,493,499,504,507,512,516,519,526,530,537,543,551,557,566,571,578,583,586,593,597,605,613,619,626,632,639,646,654,662,667,671,674,678,682,687,693,701,706,711,715,720,727,734,740,747,753,760,765,773,778,783,790,799,809,818,826,835,843,850,858,864,872,881,885,892,901,909,915,921,928,933,937,942,948,957,967,978,985,992,999,1007,1013,1023,1029,1037,1043,1051,1060,1076,1086,1094,1100,1106,1112,1116,1120,1127,1135,1144,1152,1163,1171,1179,1188,1196,1203,1209,1216,1225,1233,1239,1245,1252,1259,1265,1270,1275,1279,1286,1293,1300,1307,1312,1319,1326,1333,1339,1346,1351,1357,1362,1369,1375,1383,1389,1394,1402,1411,1422,1430,1439,1447,1457,1466,1475,1483,1490,1497,1506,1515,1523,1531,1539,1548,1558,1566,1575,1586,1595,1603,1613,1621,1629,1636,1642,1651,1662,1668,1677,1685,1694,1702,1710,1716,1724,1730,1739,1745,1753,1761,1767,1775,1780,1789,1798,1808,1823,1839,1859,1878,1898,1913,1921,1933,1941,1949,1961,1971,1979,1986,1994,2000,2009,2017,2025,2035,2042,2052,2062,2073,2084,2093,2101,2110,2121,2131,2139,2149,2160,2165,2172,2179,2189,2197,2205,2218,2227,2238,2250,2260,2274,2287,2301,2314,2327,2346,2360,2385,2399,2412,2424,2435,2445,2459,2472,2483,2493,2507,2518,2527,2540,2554,2563,2572,2583,2594,2599,2609,2615,2622,2630,2638,2647,2656,2664,2670,2687,2697,2712,2730,2745,2760,2775,2789,2799,2809,2816,2820,2825,2831,2840,2845,2848,2853,2862,2871,2883,2894,2906,2918,2928,2946,2966,2988,3011,3039,3064,3087,3111,3134,3154,3167,3176,3190,3200,3211,3219,3232,3244,3253,3261,3269,3277,3284,3292,3299,3308,3319,3326,3333,3342,3350,3359,3367,3375,3382,3389,3400,3410,3420,3429,3437,3446,3455,3465,3475,3483,3492,3498,3509,3518,3528,3534,3543,3550,3558,3563,3571,3578,3582,3590,3601,3608,3615,3623,3632,3640,3649,3658,3666,3673,3685,3693,3700,3712,3727,3740,3754,3770,3783,3807,3834,3859,3885,3909,3936,3965,3980,3990,4006,4025,4047,4057,4062,4071,4081,4088,4095,4104,4115,4122,4129,4138,4148,4156,4163,4172,4181,4189,4199,4207,4217,4226,4235,4244,4252,4260,4268,4273,4280,4289,4301,4308,4319,4331,4342,4356,4370,4383,4399,4416,4436,4455,4467,4476,4486,4495,4504,4510,4518,4525,4537,4545,4555,4564,4573,4579,4587,4592,4597,4604,4611,4626,4646,4662,4686,4707,4728,4745,4763,4789,4806,4830,4851,4873,4895,4919,4947,4974,5009,5035,5058,5066,5072,5078,5083,5089,5094,5103,5107,5113,5120,5128,5133,5139,5146,5155,5163,5170,5177,5186,5195,5200,5207,5214,5219,5232,5246,5266,5292,5309,5337,5364,5394,5408,5428,5441,5456,5473,5492,5520,5547,5573,5593,5618,5649,5679,5705,5734,5774,5805,5828,5857,5884,5907,5934,5965,5993,6019,6045,6070,6096,6114,6131,6155,6172,6186,6200],"hz":[1,82,148,208,258,307,383,463,516,578,639,692,751,826,901,957,1043,1127,1203,1272,1332,1394,1483,1560,1651,1730,1808,1957,2035,2133,2218,2349,2483,2594,2670,2809,2871,3038,3211,3299,3382,3485,3558,3624,3727,3927,4081,4163,4252,4332,4491,4581,4686,4879,5083,5155,5219,5428,5649,5924],"total":6214}};
+/* début de chaque hizb (4 premiers mots) en Hafs et en Warsh, d'après le texte du Complexe du Roi Fahd (KFGQPC).
+   Sans ۞ ni signes de pause ; basmala d'Al-Fâtiha sautée ; Warsh : ے → ى, ۓ → ئ pour l'affichage avec Amiri. */
+const HZ_DEB = {"hafs":["ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","أَفَتَطۡمَعُونَ أَن يُؤۡمِنُواْ لَكُمۡ","سَيَقُولُ ٱلسُّفَهَآءُ مِنَ ٱلنَّاسِ","وَٱذۡكُرُواْ ٱللَّهَ فِيٓ أَيَّامٖ","تِلۡكَ ٱلرُّسُلُ فَضَّلۡنَا بَعۡضَهُمۡ","قُلۡ أَؤُنَبِّئُكُم بِخَيۡرٖ مِّن","كُلُّ ٱلطَّعَامِ كَانَ حِلّٗا","يَسۡتَبۡشِرُونَ بِنِعۡمَةٖ مِّنَ ٱللَّهِ","وَٱلۡمُحۡصَنَٰتُ مِنَ ٱلنِّسَآءِ إِلَّا","فَمَا لَكُمۡ فِي ٱلۡمُنَٰفِقِينَ","لَّا يُحِبُّ ٱللَّهُ ٱلۡجَهۡرَ","وَٱتۡلُ عَلَيۡهِمۡ نَبَأَ ٱبۡنَيۡ","لَتَجِدَنَّ أَشَدَّ ٱلنَّاسِ عَدَٰوَةٗ","إِنَّمَا يَسۡتَجِيبُ ٱلَّذِينَ يَسۡمَعُونَ","وَلَوۡ أَنَّنَا نَزَّلۡنَآ إِلَيۡهِمُ","الٓمٓصٓ كِتَٰبٌ أُنزِلَ إِلَيۡكَ","قَالَ ٱلۡمَلَأُ ٱلَّذِينَ ٱسۡتَكۡبَرُواْ","وَإِذۡ نَتَقۡنَا ٱلۡجَبَلَ فَوۡقَهُمۡ","وَٱعۡلَمُوٓاْ أَنَّمَا غَنِمۡتُم مِّن","يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِنَّ","إِنَّمَا ٱلسَّبِيلُ عَلَى ٱلَّذِينَ","لِّلَّذِينَ أَحۡسَنُواْ ٱلۡحُسۡنَىٰ وَزِيَادَةٞ","وَمَا مِن دَآبَّةٖ فِي","وَإِلَىٰ مَدۡيَنَ أَخَاهُمۡ شُعَيۡبٗا","وَمَآ أُبَرِّئُ نَفۡسِيٓ إِنَّ","أَفَمَن يَعۡلَمُ أَنَّمَآ أُنزِلَ","الٓر تِلۡكَ ءَايَٰتُ ٱلۡكِتَٰبِ","وَقَالَ ٱللَّهُ لَا تَتَّخِذُوٓاْ","سُبۡحَٰنَ ٱلَّذِيٓ أَسۡرَىٰ بِعَبۡدِهِۦ","أَوَلَمۡ يَرَوۡاْ أَنَّ ٱللَّهَ","قَالَ أَلَمۡ أَقُل لَّكَ","طه مَآ أَنزَلۡنَا عَلَيۡكَ","ٱقۡتَرَبَ لِلنَّاسِ حِسَابُهُمۡ وَهُمۡ","يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُواْ رَبَّكُمۡ","قَدۡ أَفۡلَحَ ٱلۡمُؤۡمِنُونَ ٱلَّذِينَ","يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا","وَقَالَ ٱلَّذِينَ لَا يَرۡجُونَ","قَالُوٓاْ أَنُؤۡمِنُ لَكَ وَٱتَّبَعَكَ","فَمَا كَانَ جَوَابَ قَوۡمِهِۦٓ","وَلَقَدۡ وَصَّلۡنَا لَهُمُ ٱلۡقَوۡلَ","وَلَا تُجَٰدِلُوٓاْ أَهۡلَ ٱلۡكِتَٰبِ","وَمَن يُسۡلِمۡ وَجۡهَهُۥٓ إِلَى","وَمَن يَقۡنُتۡ مِنكُنَّ لِلَّهِ","قُلۡ مَن يَرۡزُقُكُم مِّنَ","وَمَآ أَنزَلۡنَا عَلَىٰ قَوۡمِهِۦ","فَنَبَذۡنَٰهُ بِٱلۡعَرَآءِ وَهُوَ سَقِيمٞ","فَمَنۡ أَظۡلَمُ مِمَّن كَذَبَ","وَيَٰقَوۡمِ مَا لِيٓ أَدۡعُوكُمۡ","إِلَيۡهِ يُرَدُّ عِلۡمُ ٱلسَّاعَةِ","قَٰلَ أَوَلَوۡ جِئۡتُكُم بِأَهۡدَىٰ","حمٓ تَنزِيلُ ٱلۡكِتَٰبِ مِنَ","لَّقَدۡ رَضِيَ ٱللَّهُ عَنِ","قَالَ فَمَا خَطۡبُكُمۡ أَيُّهَا","ٱلرَّحۡمَٰنُ عَلَّمَ ٱلۡقُرۡءَانَ خَلَقَ","قَدۡ سَمِعَ ٱللَّهُ قَوۡلَ","يُسَبِّحُ لِلَّهِ مَا فِي","تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ","قُلۡ أُوحِيَ إِلَيَّ أَنَّهُ","عَمَّ يَتَسَآءَلُونَ عَنِ ٱلنَّبَإِ","سَبِّحِ ٱسۡمَ رَبِّكَ ٱلۡأَعۡلَى"],"warsh":["اِ۬لْحَمْدُ لِلهِ رَبِّ اِ۬لْعَٰلَمِينَ","وَإِذَا لَقُواْ اُ۬لذِينَ ءَامَنُواْ","سَيَقُولُ اُ۬لسُّفَهَآءُ مِنَ اَ۬لنَّاسِ","وَاذْكُرُواْ اُ۬للَّهَ فِىٓ أَيَّامٖ","تِلْكَ اَ۬لرُّسُلُ فَضَّلْنَا بَعْضَهُمْ","قُلَ اَوْ۟نَبِّئُكُم بِخَيْرٖ مِّن","لَن تَنَالُواْ اُ۬لْبِرَّ حَتَّىٰ","يَسْتَبْشِرُونَ بِنِعْمَةٖ مِّنَ اَ۬للَّهِ","وَالْمُحْصَنَٰتُ مِنَ اَ۬لنِّسَآءِ الَّا","اِ۬للَّهُ لَآ إِلَٰهَ إِلَّا","لَّا يُحِبُّ اُ۬للَّهُ اُ۬لْجَهْرَ","قَالَ رَجُلَٰنِ مِنَ اَ۬لذِينَ","لَتَجِدَنَّ أَشَدَّ اَ۬لنَّاسِ عَدَٰوَةٗ","إِنَّمَا يَسْتَجِيبُ اُ۬لذِينَ يَسْمَعُونَ","وَلَوَ اَنَّنَا نَزَّلْنَآ إِلَيْهِمُ","اَلَٓمِّٓصَٓ كِتَٰبٌ اُنزِلَ إِلَيْكَ","قَالَ اَ۬لْمَلَأُ اُ۬لذِينَ اَ۪سْتَكْبَرُواْ","وَإِذْ نَتَقْنَا اَ۬لْجَبَلَ فَوْقَهُمْ","وَاعْلَمُوٓاْ أَنَّمَا غَنِمْتُم مِّن","يَٰٓأَيُّهَا اَ۬لذِينَ ءَامَنُوٓاْ إِنَّ","إِنَّمَا اَ۬لسَّبِيلُ عَلَى اَ۬لذِينَ","لِّلذِينَ أَحْسَنُواْ اُ۬لْحُسْن۪ىٰ وَزِيَادَةٞ","وَمَا مِن دَآبَّةٖ فِى","وَإِلَىٰ مَدْيَنَ أَخَاهُمْ شُعَيْباٗ","وَمَآ أُبَرِّىُٔ نَفْسِيَ إِنَّ","أَفَمَنْ يَّعْلَمُ أَنَّمَآ أُنزِلَ","أَلَٓر۪ تِلْكَ ءَايَٰتُ اُ۬لْكِتَٰبِ","وَقَالَ اَ۬للَّهُ لَا تَتَّخِذُوٓاْ","سُبْحَٰنَ اَ۬لذِىٓ أَسْر۪ىٰ بِعَبْدِهِۦ","اَوَلَمْ يَرَوَاْ اَنَّ اَ۬للَّهَ","قَالَ أَلَمَ اَقُل لَّكَ","طَه۪ مَآ أَنزَلْنَا عَلَيْكَ","اَ۪قْتَرَبَ لِلنَّاسِ حِسَابُهُمْ وَهُمْ","يَٰٓأَيُّهَا اَ۬لنَّاسُ اُ۪تَّقُواْ رَبَّكُمُۥٓ","قَدَ اَفْلَحَ اَ۬لْمُومِنُونَ اَ۬لذِينَ","يَٰٓأَيُّهَا اَ۬لذِينَ ءَامَنُواْ لَا","وَقَالَ اَ۬لذِينَ لَا يَرْجُونَ","قَالُوٓاْ أَنُومِنُ لَكَ وَاتَّبَعَكَ","فَمَا كَانَ جَوَابَ قَوْمِهِۦٓ","وَلَقَدْ وَصَّلْنَا لَهُمُ اُ۬لْقَوْلَ","وَلَا تُجَٰدِلُوٓاْ أَهْلَ اَ۬لْكِتَٰبِ","وَمَنْ يُّسْلِمْ وَجْهَهُۥٓ إِلَى","وَمَنْ يَّقْنُتْ مِنكُنَّ لِلهِ","قُلْ مَنْ يَّرْزُقُكُم مِّنَ","وَمَآ أَنزَلْنَا عَلَىٰ قَوْمِهِۦ","فَنَبَذْنَٰهُ بِالْعَرَآءِ وَهُوَ سَقِيمٞ","فَمَنَ اَظْلَمُ مِمَّن كَذَبَ","وَيَٰقَوْمِ مَا لِيَ أَدْعُوكُمُۥٓ","إِلَيْهِ يُرَدُّ عِلْمُ اُ۬لسَّاعَةِ","قُلَ اَوَلَوْ جِئْتُكُم بِأَهْد۪ىٰ","ح۪مِٓ تَنزِيلُ اُ۬لْكِتَٰبِ مِنَ","لَّقَدْ رَضِيَ اَ۬للَّهُ عَنِ","قَالَ فَمَا خَطْبُكُمُۥٓ أَيُّهَا","اِ۬لرَّحْمَٰنُ عَلَّمَ اَ۬لْقُرْءَانَ خَلَقَ","قَدْ سَمِعَ اَ۬للَّهُ قَوْلَ","يُسَبِّحُ لِلهِ مَا فِى","تَبَٰرَكَ اَ۬لذِى بِيَدِهِ اِ۬لْمُلْكُ","قُلُ ا۟وحِيَ إِلَيَّ أَنَّهُ","عَمَّ يَتَسَآءَلُونَ عَنِ اِ۬لنَّبَإِ","سَبِّحِ اِ۪سْمَ رَبِّكَ اَ۬لَاعْلَي"]};
 const SNAME = QD.names.map(n => n.replace(/[ً-ْٰ]/g, ''));
 const _qr = {};
 function QR(r) {
@@ -1347,6 +1509,13 @@ function QR(r) {
 }
 const vmOn = () => { const c = C(); return !!(c && c.dir === 'desc' && c.vm && c.vm.riw); };
 const RW = () => QR(C().vm.riw);
+/* riwaya de l'élève : celle du suivi par versets, sinon celle choisie (questionnaire, Réglages) */
+const riwOf = () => { const c = C(); return (c && ((c.vm && c.vm.riw) || c.riw)) || ''; };
+/* début d'un hizb dans la riwaya de l'élève (vide si pas de riwaya) */
+/* le texte du complexe Roi Fahd écrit le tanwin ouvert avec des signes que la police Amiri dessine autrement : on met les vrais (U+08F0 à U+08F2) */
+const QFIX = t => t.replace(/\u0657/g, '\u08F0').replace(/\u065E/g, '\u08F1').replace(/\u0656/g, '\u08F2');
+const hzDeb = h => { const r = riwOf(); return QFIX((r && HZ_DEB[r] && HZ_DEB[r][h - 1]) || ''); };
+const debHtml = (h, num) => { const d = hzDeb(h); return d ? `<span class="hz-deb" lang="ar" dir="rtl" data-notr>${num ? h + ' · ' : ''}${d}…</span>` : ''; };
 const gidOf = (R, s, a) => R.cum[s - 1] + a;
 function saOf(R, g) { let lo = 1, hi = 114; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (R.cum[m - 1] < g) lo = m; else hi = m - 1; } return [lo, g - R.cum[lo - 1]]; }
 const suraEnd = (R, s) => R.cum[s];
@@ -1534,6 +1703,7 @@ function vmSavePass() {
   if (s.N) { const LN = vmPath(s.N); eN = LN[LN.length - 1][1]; const tot = vmHizbsL(R, LN).reduce((m, x) => m + x.c, 0); rec.vn = packR(LN); rec.h = Math.max(1, Math.round(tot * 8)); }
   if (s.Rv && s.Rv.hz) { passGroups(s).forEach((g, i) => { if (s.checked[i]) { rec.rn += g.n; if (!rec.rh.includes(g.hz)) rec.rh.push(g.hz); } }); }
   else if (s.Rv) { const LR = vmPath(s.Rv); eR = LR[LR.length - 1][1]; if (LR.length === 1 && hzOfG(R, eR) > hzOfG(R, LR[0][0])) eR = hzG(R, hzOfG(R, LR[0][0]))[1]; const hs = vmHizbsL(R, LR); rec.vr = packR(LR); rec.rn = Math.max(1, Math.round(hs.reduce((m, x) => m + x.c, 0) * 2)); rec.rh = hs.map(x => x.h); }
+  const hb = hizbSnap();
   withCelebrate(d, () => setLog(d, { pass: rec }));
   if (s.N) {
     const c = s.N.choose; if (c && c.length > 1) v.habit = s.N.start === c[0].g ? 'first' : s.N.start === c[c.length - 1].g ? 'prev' : v.habit;
@@ -1544,7 +1714,7 @@ function vmSavePass() {
   save();
   Object.keys(s.rates).forEach(h => { if (s.rates[h]) rateHizb(+h, s.rates[h], 'cheikh', d, false); });
   Object.keys(s.errs).forEach(h => { const tx = (s.errs[h] || '').trim(); if (tx) { const r2 = hzRec(h); setHz(h, Object.assign({}, r2, { pts: (r2.pts || []).concat({ d, t: tx }) })); } });
-  toast('Passage enregistré. بارك الله فيك');
+  if (!hizbFete(d, hb)) toast('Passage enregistré. بارك الله فيك');
   return true;
 }
 /* ---------- tuiles Nouveau / Révision (carte du jour et fiche) ---------- */
@@ -1557,14 +1727,14 @@ function tileData(k) {
     if (kinds.includes('rev') && !vmRevHz()) { const r = vmRevStart(); out.rev = r ? { ar: vmStartAr(R, r), sm: vmRevSm(R, r) } : null; }
     if (!vmRevHz()) return out;
   }
-  else if (kinds.includes('new')) { const u = p.unit || 1, e = k < pivot() ? Math.max(0, prog8(k) - u) : prog8(k), por = portion(e, u); out.new = por ? { ar: por.ar, sm: por.fr + (p.unit ? '' : ' · quantité au choix') } : null; }
-  if (kinds.includes('rev')) { const gs = suggestGroups(k, Math.max(1, p.revN || 1)); out.rev = gs.length && poolHz(k) ? { ar: groupAr(gs[0]), sm: gs.length > 1 ? `Rotation · puis ${gs.slice(1, 3).map(g => 'hizb ' + g.hz).join(', ')}` : 'Rotation' } : null; }
+  else if (kinds.includes('new')) { const u = p.unit || 1, e = k < pivot() ? Math.max(0, prog8(k) - u) : prog8(k), por = portion(e, u); out.new = por ? { ar: por.ar, sm: por.fr + (p.unit ? '' : ' · quantité au choix'), hz: por.hz } : null; }
+  if (kinds.includes('rev')) { const gs = suggestGroups(k, Math.max(1, p.revN || 1)); out.rev = gs.length && poolHz(k) ? { ar: groupAr(gs[0]), sm: gs.length > 1 ? `Rotation · puis ${gs.slice(1, 3).map(g => 'hizb ' + g.hz).join(', ')}` : 'Rotation', deb: hzDeb(gs[0].hz), hz: gs[0].hz } : null; }
   return out;
 }
 function passTiles(k, s, inSheet, clickable = true) {
   const td = tileData(k), k1 = isK1();
   const sel = x => !!s && (s.pk === 'both' || s.pk === x);
-  const tile = (x, lab, d) => d ? (clickable ? `<button type="button" class="ptile ${sel(x) ? 'on' : ''}" data-act="${inSheet ? 'ps-kind' : 'pass-open'}" data-v="${x}" aria-pressed="${sel(x)}">` : '<div class="ptile">') + `<span class="pt-l">${lab}</span><span class="ar" lang="ar">${d.ar}</span><small>${esc(d.sm)}</small>${clickable && !inSheet ? '<span class="pt-go">Valider ›</span>' : ''}${clickable ? '</button>' : '</div>'}` : '';
+  const tile = (x, lab, d) => d ? (clickable ? `<button type="button" class="ptile ${sel(x) ? 'on' : ''}" data-act="${inSheet ? 'ps-kind' : 'pass-open'}" data-v="${x}" aria-pressed="${sel(x)}">` : '<div class="ptile">') + `<span class="pt-l">${lab}</span><span class="ar" lang="ar">${d.ar}</span>${d.deb ? `<span class="pt-deb" lang="ar" dir="rtl" data-notr>${d.deb}…</span>` : ''}<small>${esc(d.sm)}</small>${clickable && !inSheet ? '<span class="pt-go">Valider ›</span>' : ''}${clickable ? '</button>' : '</div>'}` : '';
   const html = tile('new', k1 ? 'Nouveau' : 'Suite de la khatma', td.new) + tile('rev', 'Révision', td.rev);
   return html ? `<div class="ptiles ${td.new && td.rev ? '' : 'one'}">${html}</div>` : '';
 }
@@ -1706,7 +1876,7 @@ function closeSheet() { saveHzNote(); const s0 = V.sheet; if (s0 && s0.kind === 
 function renderSheet() {
   const s = V.sheet; if (!s) return;
   const el = $('#sheet');
-  const html = s.kind === 'pass' ? passSheet(s) : s.kind === 'move' ? moveSheet(s) : s.kind === 'hz' ? hzSheet(s) : s.kind === 'tah' ? tahSheet(s) : s.kind === 'settings' ? settingsSheet(s) : s.kind === 'stats' ? statsSheet() : s.kind === 'transfer' ? transferSheet() : s.kind === 'remind' ? remindSheet(s) : s.kind === 'backup' ? backupSheet(s) : s.kind === 'pause' ? pauseSheet(s) : s.kind === 'rules' ? rulesSheet() : s.kind === 'known' ? knownSheet(s) : s.kind === 'vknown' ? vmKnownSheet(s) : s.kind === 'rx' ? rxSheet(s) : '';
+  const html = s.kind === 'msg' ? msgSheet(s) : s.kind === 'pass' ? passSheet(s) : s.kind === 'move' ? moveSheet(s) : s.kind === 'hz' ? hzSheet(s) : s.kind === 'tah' ? tahSheet(s) : s.kind === 'settings' ? settingsSheet(s) : s.kind === 'stats' ? statsSheet() : s.kind === 'transfer' ? transferSheet() : s.kind === 'remind' ? remindSheet(s) : s.kind === 'backup' ? backupSheet(s) : s.kind === 'pause' ? pauseSheet(s) : s.kind === 'rules' ? rulesSheet() : s.kind === 'known' ? knownSheet(s) : s.kind === 'vknown' ? vmKnownSheet(s) : s.kind === 'rx' ? rxSheet(s) : '';
   el.innerHTML = `<div class="grab"></div>${html}`;
 }
 
@@ -1757,12 +1927,12 @@ function passSheet(s) {
 }
 function savePass() {
   if (V.sheet.vm) return vmSavePass();
-  const s = V.sheet, groups = passGroups(s), rh = [], d = s.d;
+  const s = V.sheet, groups = passGroups(s), rh = [], d = s.d, hb = hizbSnap();
   let rn = 0; groups.forEach((g, i) => { if (s.checked[i]) { rn += g.n; if (!rh.includes(g.hz)) rh.push(g.hz); } });
   withCelebrate(d, () => setLog(d, { pass: { h: s.amt, rn, rh, at: 1 } }));
   Object.keys(s.rates).forEach(h => { if (s.rates[h]) rateHizb(+h, s.rates[h], 'cheikh', d, false); });
   Object.keys(s.errs).forEach(h => { const tx = (s.errs[h] || '').trim(); if (tx) { const rec = hzRec(h); setHz(h, Object.assign({}, rec, { pts: (rec.pts || []).concat({ d, t: tx }) })); } });
-  toast('Passage enregistré. بارك الله فيك');
+  if (!hizbFete(d, hb)) toast('Passage enregistré. بارك الله فيك');
 }
 
 /* move sheet */
@@ -1783,7 +1953,7 @@ function saveHzNote() {
 function hzSheet(s) {
   const h = s.h, rec = hzRec(h), ev = hzEvals(h), sc = hzScore(h), last = ev.length ? ev[ev.length - 1].s : null, sn = hzSeen()[h], t = todayKey();
   const mine = ev.find(x => x.d === t && x.src === 'manuel');
-  return `<div class="sh-head"><div><h2>Hizb ${h}</h2><p class="hint">${esc(LVL_TXT[lvl(sc)])}</p></div><span class="sh-ar" lang="ar">حزب ${h}</span></div>
+  return `<div class="sh-head"><div><h2>Hizb ${h}</h2><p class="hint">${esc(LVL_TXT[lvl(sc)])}</p></div><span class="sh-ar" lang="ar">حزب ${h}</span></div>${hzDeb(h) ? `<p class="hz-deb sh-deb" lang="ar" dir="rtl" data-notr>${hzDeb(h)}…</p>` : ''}
     <div class="stats3"><div><span>Note</span><b class="${lvl(sc)}-t">${sc != null ? fr(sc) : '–'}</b><small>moy. 3 dernières</small></div><div><span>Dernière</span><b>${last != null ? last + '/10' : '–'}</b></div><div><span>Révisions</span><b>${sn ? sn.n : 0}</b><small>${sn ? (daysBetween(sn.last, t) === 0 ? "aujourd'hui" : `il y a ${daysBetween(sn.last, t)} j`) : 'aucune encore'}</small></div></div>
     <fieldset class="field"><legend>Ta note aujourd'hui</legend>${rateRow(`data-act="rate" data-hz="${h}" data-src="manuel" data-today="1"`, mine && mine.s, false)}</fieldset>
     <div class="field"><span>Points à revoir</span>${(rec.pts || []).length ? `<ul class="hist">${rec.pts.map((x, i) => `<li><span>${esc(x.t)} · ${esc(fmtDM.format(parseKey(x.d)))}</span><button type="button" data-act="pt-del" data-i="${i}" aria-label="Retirer">×</button></li>`).join('')}</ul>` : ''}
@@ -1821,11 +1991,14 @@ function settingsSheet(s) {
       ${sw('kahf', c.kahf.on, 'Sourate Al-Kahf', 'Chaque vendredi')}
       ${c.kahf.on ? `<div class="opts" style="margin:4px 0 8px">${[['obj', 'Objectif du jour'], ['bonus', 'Bonus, sans rouge']].map(([v, l]) => `<button type="button" class="opt" data-act="kahf-mode" data-v="${v}" aria-pressed="${c.kahf.mode === v}">${l}</button>`).join('')}</div>` : ''}
     </div><p class="hint">Un objectif désactivé disparaît et ne compte plus. Son historique est gardé.</p></div>
-    <div class="field"><span>Apparence</span><div class="opts">${[['auto', 'Automatique'], ['pure', 'Épuré'], ['light', 'Clair'], ['dark', 'Sombre']].map(([v, l]) => `<button type="button" class="opt" data-act="look" data-v="${v}" aria-pressed="${(S.meta.look || 'auto') === v}">${l}</button>`).join('')}</div><p class="hint">Automatique suit le réglage de ton téléphone. Épuré : fond blanc, couleurs discrètes.</p></div>
+    ${c.pass.on || c.rev.on ? `<div class="field"><span>Ta riwaya</span><div class="opts">${[['hafs', 'Hafs'], ['warsh', 'Warsh']].map(([v, l]) => `<button type="button" class="opt" data-act="riw" data-v="${v}" aria-pressed="${riwOf() === v}" ${vmOn() ? 'disabled' : ''}>${l}</button>`).join('')}</div><p class="hint">${vmOn() ? 'Liée à ta position (sourate et verset) : pour la changer, « Modifier mes réponses ».' : 'Pour afficher le début de chaque hizb.'}</p></div>` : ''}
+    <div class="field"><span>Apparence</span><div class="opts">${[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([v, l]) => `<button type="button" class="opt" data-act="look" data-v="${v}" aria-pressed="${(S.meta.look || 'auto') === v}">${l}</button>`).join('')}</div><p class="hint">Automatique suit le réglage de ton téléphone.</p></div>
+    <div class="field"><span>Couleurs</span><div class="opts">${PAL.map(([v, l, c]) => `<button type="button" class="opt" data-act="pal" data-v="${v}" aria-pressed="${(S.meta.pal || 'green') === v}">${palDot(c)}${l}</button>`).join('')}</div><p class="hint">Le rose suit aussi ton choix au-dessus : automatique, clair ou sombre.</p></div>
     <div class="set-list">
       <button type="button" class="set-item" data-act="edit-answers"><div><b>Modifier mes réponses</b><small>Étape, sens, où tu en es, passages, quantités, révision, wird</small></div>${ICON_CHEV}</button>
       <button type="button" class="set-item" data-act="pause"><div><b>${c.pause && c.pause.to >= todayKey() ? 'En pause' : 'Faire une pause'}</b><small>${c.pause && c.pause.to >= todayKey() ? esc(pauseWhatTxt(c.pause)) + ' jusqu\'au ' + esc(fmtDM.format(parseKey(c.pause.to))) : 'Examens, voyage, Ramadan : tout ou une partie'}</small></div>${ICON_CHEV}</button>
       <button type="button" class="set-item" data-act="backup"><div><b>Sauvegarde</b><small>${S.meta.lastBackup ? `Dernière le ${esc(fmtDM.format(parseKey(S.meta.lastBackup)))}` : 'Jamais faite'} · copier ou restaurer</small></div>${ICON_CHEV}</button>
+      <button type="button" class="set-item" data-act="msg-open"><div><b>Nous écrire${msgNew() ? ` <span class="new-pill" data-notr>${LANG === 'ar' ? 'جديد' : 'Nouveau'}</span>` : ''}</b><small>Un problème, une idée ou un mot pour l'équipe</small></div>${ICON_CHEV}</button>
       ${FEAT.ar ? `<div class="set-item lang-item"><div><b>Langue</b><small>Français ou العربية</small></div>${langSwitch()}</div>` : ''}
       ${FEAT.remind ? `<button type="button" class="set-item" data-act="rm-open"><div><b>Rappels</b><small>${S.meta.remindOn ? 'Ajouté à ton agenda' : 'Dans l\'agenda de ton téléphone'}</small></div>${ICON_CHEV}</button>` : ''}
       <button type="button" class="set-item" data-act="st-info"><div><b>Statistiques anonymes</b><small>${statsOn() ? 'Activées · ce qui est envoyé' : 'Désactivées · rien n\'est envoyé'}</small></div>${ICON_CHEV}</button>
@@ -1946,7 +2119,7 @@ function tahOnbPreview(a, n) {
   return out.map(l => `<span>${l}</span>`).join('');
 }
 function defaultAnswers() {
-  return { stats: '', civ: '', country: 'FR', tw: 'cheikh', goals: [], vriw: '', vs: 114, vv: 1, vchunk: [], vrev: null, stage: 'k1', dir: '', rdir: 'asc', n: '0', t: '0', known: [], cur: '', passMode: 'fixed', days: [], perWeek: 2, perMonth: 4, unit: 1, revN: 2, prh: '', prn: 1, revOn: true, revMode: 'qty', revQty: 1, revTour: 30, rh: '', rn: 1, wirdOn: false, wUnit: 'pages', wQty: 4, wDays: 5, wScope: 'all', kahf: 'off', tahJoin: '', tahN: 0 };
+  return { stats: '', civ: '', country: 'FR', tw: 'cheikh', goals: [], vriw: '', vs: 114, vv: 1, vchunk: [], vrev: null, stage: 'k1', dir: '', rdir: 'asc', n: '0', t: '0', known: [], cur: '', passMode: 'fixed', days: [], perWeek: 2, perMonth: 4, unit: 1, revN: 2, prh: '', prn: 1, revOn: true, revMode: 'qty', revQty: 1, revTour: 30, rh: '', rn: 1, wirdOn: false, wUnit: 'pages', wQty: 4, wDays: 5, wScope: 'all', kahf: 'off', tahJoin: '', tahN: 0, pal: (S.meta && S.meta.pal) || 'green' };
 }
 function answersFromCfg() {
   const c = C(), t = todayKey(), e = prog8(), a = defaultAnswers();
@@ -1961,6 +2134,7 @@ function answersFromCfg() {
   const kd = c.pass.kinds && c.pass.kinds.length ? c.pass.kinds : ['new', 'rev'];
   a.goals = [...(c.pass.on && kd.includes('new') ? ['cn'] : []), ...(c.pass.on && kd.includes('rev') ? ['cr'] : []), ...(c.rev.on ? ['rev'] : []), ...(c.wird.on ? ['wird'] : [])];
   if (!a.goals.includes('cn')) { a.known = isK1() ? poolList().slice() : []; a.cur = ''; a.t = '0'; a.kInit = true; }
+  if (!a.vriw) a.vriw = riwOf();
   return a;
 }
 const revHalfDay = (a, pool) => a.revMode === 'qty' ? a.revQty === 1 : pool.length ? Math.ceil(pool.length * 2 / a.revTour) === 1 : false;
@@ -1984,7 +2158,7 @@ const halfOpts = (key, val) => `<div class="opts"><button type="button" class="o
 const stepperHtml = (key, val, label) => `<div class="stepper"><button type="button" data-act="onb-step" data-k="${key}" data-d="-1" aria-label="Moins">−</button><div class="val">${label || val}</div><button type="button" data-act="onb-step" data-k="${key}" data-d="1" aria-label="Plus">+</button></div>`;
 const optBtn = (key, v, label, cur) => `<button type="button" class="opt" data-act="onb-set" data-k="${key}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${label}</button>`;
 /* pictos du questionnaire (trait, couleur de l'objectif) */
-const PICTO = {"cn": "<circle cx=\"4\" cy=\"9\" r=\"2.4\"/><path d=\"M0.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><circle cx=\"20\" cy=\"9\" r=\"2.4\"/><path d=\"M16.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><path d=\"M8.6 13.4c1.2-.5 2.3-.4 3.4.3 1.1-.7 2.2-.8 3.4-.3v5c-1.2-.5-2.3-.4-3.4.3-1.1-.7-2.2-.8-3.4-.3z\"/><path d=\"M12 13.7v5\"/><path d=\"M12 3.2v5.2M9.4 5.8h5.2\"/>", "cr": "<circle cx=\"4\" cy=\"9\" r=\"2.4\"/><path d=\"M0.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><circle cx=\"20\" cy=\"9\" r=\"2.4\"/><path d=\"M16.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><path d=\"M8.6 13.4c1.2-.5 2.3-.4 3.4.3 1.1-.7 2.2-.8 3.4-.3v5c-1.2-.5-2.3-.4-3.4.3-1.1-.7-2.2-.8-3.4-.3z\"/><path d=\"M12 13.7v5\"/><path d=\"M14.6 6.2a2.6 2.6 0 1 1-.9-2.4\"/><path d=\"M14 2.2v1.7h-1.7\"/>", "rev": "<circle cx=\"5.5\" cy=\"9\" r=\"2.4\"/><path d=\"M2.3 20v-2.2a3.2 3.2 0 0 1 6.4 0V20\"/><path d=\"M11 13.2c1.6-.7 3.2-.6 5 .4 1.8-1 3.4-1.1 5-.4v6c-1.6-.7-3.2-.6-5 .4-1.8-1-3.4-1.1-5-.4z\"/><path d=\"M16 13.6v6\"/><path d=\"M16 9.6s-2.6-1.6-2.6-3.4a1.3 1.3 0 0 1 2.6-.5 1.3 1.3 0 0 1 2.6.5c0 1.8-2.6 3.4-2.6 3.4z\"/>", "wird": "<circle cx=\"5.5\" cy=\"9\" r=\"2.4\"/><path d=\"M2.3 20v-2.2a3.2 3.2 0 0 1 6.4 0V20\"/><path d=\"M11 13.2c1.6-.7 3.2-.6 5 .4 1.8-1 3.4-1.1 5-.4v6c-1.6-.7-3.2-.6-5 .4-1.8-1-3.4-1.1-5-.4z\"/><path d=\"M16 13.6v6\"/><path d=\"M13 7.6h6M13 10h4\"/>", "k1": "<path d=\"M12 21v-8\"/><path d=\"M12 13c0-4-3-6.5-7.5-6.5 0 4 3 6.5 7.5 6.5z\"/><path d=\"M12 11c0-3.4 2.6-5.5 6.5-5.5 0 3.4-2.6 5.5-6.5 5.5z\"/><path d=\"M7 21h10\"/>", "k2": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m8.5 12.2 2.4 2.4 4.6-5\"/>", "k3": "<circle cx=\"9\" cy=\"12\" r=\"6.5\"/><circle cx=\"15\" cy=\"12\" r=\"6.5\"/>", "ijaza": "<circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"m9.2 13.8-1.7 7.7 4.5-2.6 4.5 2.6-1.7-7.7\"/><path d=\"m10 9 1.4 1.4L14 7.8\"/>", "fixed": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"m6.5 14.5 1.4 1.4 2.4-2.6M13.5 14.5l1.4 1.4 2.4-2.6\"/>", "quota": "<path d=\"M5 5.5v13M9 5.5v13M13 5.5v13M17 5.5v13\"/><path d=\"M3 16 20.5 8\"/>", "month": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M7 13h.01M10.3 13h.01M13.6 13h.01M17 13h.01M7 16.5h.01M10.3 16.5h.01M13.6 16.5h.01\"/>", "pays": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z\"/>", "civ": "<path d=\"M3 21h18\"/><path d=\"M6.5 21v-6a5.5 5.5 0 0 1 11 0v6\"/><path d=\"M12 9.5V6.5\"/><path d=\"M12.9 3.6a1.4 1.4 0 1 0 .6 2.3 1.8 1.8 0 0 1-.6-2.3z\"/><path d=\"M20 21V11M19 11h2M4 21V11M3 11h2\"/><path d=\"M10.5 21v-3a1.5 1.5 0 0 1 3 0v3\"/>", "stats": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>"};
+const PICTO = {"pal": "<path d=\"M12 3.2c3.4 3.8 5.8 6.9 5.8 10a5.8 5.8 0 0 1-11.6 0c0-3.1 2.4-6.2 5.8-10z\"/><path d=\"M9.3 14.4a2.8 2.8 0 0 0 2.7 2.6\"/>", "cn": "<circle cx=\"4\" cy=\"9\" r=\"2.4\"/><path d=\"M0.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><circle cx=\"20\" cy=\"9\" r=\"2.4\"/><path d=\"M16.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><path d=\"M8.6 13.4c1.2-.5 2.3-.4 3.4.3 1.1-.7 2.2-.8 3.4-.3v5c-1.2-.5-2.3-.4-3.4.3-1.1-.7-2.2-.8-3.4-.3z\"/><path d=\"M12 13.7v5\"/><path d=\"M12 3.2v5.2M9.4 5.8h5.2\"/>", "cr": "<circle cx=\"4\" cy=\"9\" r=\"2.4\"/><path d=\"M0.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><circle cx=\"20\" cy=\"9\" r=\"2.4\"/><path d=\"M16.9 20v-2.2a3.1 3.1 0 0 1 6.2 0V20\"/><path d=\"M8.6 13.4c1.2-.5 2.3-.4 3.4.3 1.1-.7 2.2-.8 3.4-.3v5c-1.2-.5-2.3-.4-3.4.3-1.1-.7-2.2-.8-3.4-.3z\"/><path d=\"M12 13.7v5\"/><path d=\"M14.6 6.2a2.6 2.6 0 1 1-.9-2.4\"/><path d=\"M14 2.2v1.7h-1.7\"/>", "rev": "<circle cx=\"5.5\" cy=\"9\" r=\"2.4\"/><path d=\"M2.3 20v-2.2a3.2 3.2 0 0 1 6.4 0V20\"/><path d=\"M11 13.2c1.6-.7 3.2-.6 5 .4 1.8-1 3.4-1.1 5-.4v6c-1.6-.7-3.2-.6-5 .4-1.8-1-3.4-1.1-5-.4z\"/><path d=\"M16 13.6v6\"/><path d=\"M16 9.6s-2.6-1.6-2.6-3.4a1.3 1.3 0 0 1 2.6-.5 1.3 1.3 0 0 1 2.6.5c0 1.8-2.6 3.4-2.6 3.4z\"/>", "wird": "<circle cx=\"5.5\" cy=\"9\" r=\"2.4\"/><path d=\"M2.3 20v-2.2a3.2 3.2 0 0 1 6.4 0V20\"/><path d=\"M11 13.2c1.6-.7 3.2-.6 5 .4 1.8-1 3.4-1.1 5-.4v6c-1.6-.7-3.2-.6-5 .4-1.8-1-3.4-1.1-5-.4z\"/><path d=\"M16 13.6v6\"/><path d=\"M13 7.6h6M13 10h4\"/>", "k1": "<path d=\"M12 21v-8\"/><path d=\"M12 13c0-4-3-6.5-7.5-6.5 0 4 3 6.5 7.5 6.5z\"/><path d=\"M12 11c0-3.4 2.6-5.5 6.5-5.5 0 3.4-2.6 5.5-6.5 5.5z\"/><path d=\"M7 21h10\"/>", "k2": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m8.5 12.2 2.4 2.4 4.6-5\"/>", "k3": "<circle cx=\"9\" cy=\"12\" r=\"6.5\"/><circle cx=\"15\" cy=\"12\" r=\"6.5\"/>", "ijaza": "<circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"m9.2 13.8-1.7 7.7 4.5-2.6 4.5 2.6-1.7-7.7\"/><path d=\"m10 9 1.4 1.4L14 7.8\"/>", "fixed": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"m6.5 14.5 1.4 1.4 2.4-2.6M13.5 14.5l1.4 1.4 2.4-2.6\"/>", "quota": "<path d=\"M5 5.5v13M9 5.5v13M13 5.5v13M17 5.5v13\"/><path d=\"M3 16 20.5 8\"/>", "month": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M7 13h.01M10.3 13h.01M13.6 13h.01M17 13h.01M7 16.5h.01M10.3 16.5h.01M13.6 16.5h.01\"/>", "pays": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z\"/>", "civ": "<path d=\"M3 21h18\"/><path d=\"M6.5 21v-6a5.5 5.5 0 0 1 11 0v6\"/><path d=\"M12 9.5V6.5\"/><path d=\"M12.9 3.6a1.4 1.4 0 1 0 .6 2.3 1.8 1.8 0 0 1-.6-2.3z\"/><path d=\"M20 21V11M19 11h2M4 21V11M3 11h2\"/><path d=\"M10.5 21v-3a1.5 1.5 0 0 1 3 0v3\"/>", "stats": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>"};
 const PICTO_COL = { cn: 'var(--c-prof)', cr: 'var(--c-prof)', rev: 'var(--c-rev)', wird: 'var(--c-wird)' };
 const picto = (k, sz = 30) => `<span class="gic" style="color:${PICTO_COL[k] || 'var(--accent)'}" aria-hidden="true"><svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${PICTO[k]}</svg></span>`;
 const fico = k => `<i class="fic" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PICTO[k]}</svg></i>`;
@@ -2002,7 +2176,7 @@ function recapRows(a) {
   const pool = aPool(a), k1 = a.stage === 'k1';
   const unitTxt = a.unit ? UNITS.find(x => x[0] === a.unit)[2] : 'variable, au choix à chaque passage';
   return [...goalsRow,
-    ['etape', 'Étape', STAGES[a.stage]],
+    ['etape', 'Étape', STAGES[a.stage] + (needLearn(a) && a.vriw ? ' · ' + riwTxt(a) : '')],
     ['sens', 'Sens', noHifz(a) ? `Révision ${dirTxt(aRdir(a)).slice(5)}` : needRev(a) ? `${a.stage === 'k1' ? 'Hifz' : 'Khatma'} ${dirTxt(a.dir).slice(5)} · révision ${dirTxt(aRdir(a)).slice(5)}` : dirTxt(a.dir)],
     noHifz(a) ? ['ou', k1 ? 'Ce que tu connais' : 'Ta révision', [k1 ? `${(a.known || []).length} hizb` : '', aVM(a) ? riwTxt(a) : '', revRecap(a)].filter(Boolean).join(' · ')] :
     aVM(a) ? ['ou', 'Tu reprends à', `${SNAME[clampInt(a.vs, 1, 114) - 1]}, verset ${a.vv} · ${riwTxt(a)}${k1 ? ' · ' + fmtLearned(aL8(a)) + ' appris' : ''}${aRevQ(a) ? ' · ' + revRecap(a) : ''}`] : ['ou', k1 ? 'Hizb appris' : 'Hizb repassés', k1 ? `${fmtLearned(aL8(a))}${aCur(a) != null ? ` · en cours : hizb ${aCur(a)}` : ''}` : fmtLearned(aE8(a))],
@@ -2024,7 +2198,8 @@ function renderOnb() {
     ${choiceBtn('stage', 'k1', '1re khatma', noHifz(a) ? 'Tu ne connais pas encore tout le Coran : tu révises ce que tu sais.' : 'Tu apprends de nouvelles parties (hifz) et tu révises ce que tu sais.', a.stage)}
     ${choiceBtn('stage', 'k2', '2e khatma', 'Les 60 hizb sont acquis : tu les repasses avec ' + TT() + ' pour consolider.', a.stage)}
     ${choiceBtn('stage', 'k3', 'Plus de 2 khatmat', 'Même principe : les 60 hizb repassés et révisés.', a.stage)}
-    ${choiceBtn('stage', 'ijaza', 'Ijaza', 'Obtenue ou en préparation avec ' + TT() + '.', a.stage)}</div>`;
+    ${choiceBtn('stage', 'ijaza', 'Ijaza', 'Obtenue ou en préparation avec ' + TT() + '.', a.stage)}</div>
+    ${needLearn(a) ? `<div class="field"><span>Ta riwaya</span><div class="opts">${optBtn('vriw', 'hafs', 'Hafs', a.vriw)}${optBtn('vriw', 'warsh', 'Warsh', a.vriw)}</div><p class="hint">Elle fixe le début de chaque hizb et la numérotation des versets. Demande à ${TT()} si tu ne sais pas.</p></div>` : ''}`;
   else if (key === 'sens' && noHifz(a)) body = `<h2>Dans quel sens tu révises ?</h2>${dirCards('rdir', a.dir ? aRdir(a) : '')}`;
   else if (key === 'sens') body = `<h2>Dans quel sens tu avances ?</h2>${needRev(a) ? `<p class="grp">${a.stage === 'k1' ? 'Hifz (le nouveau)' : 'Repassage de la khatma'}</p>` : ''}${dirCards('dir', a.dir)}${needRev(a) ? rdirBlock(a) : ''}`;
   else if (key === 'ou' && noHifz(a) && !o.mig) body = knowScreen(a);
@@ -2039,7 +2214,7 @@ function renderOnb() {
   else if (key === 'ou') body = `<h2>Où tu en es ?</h2><p>Dans cette khatma, combien de hizb tu as déjà repassés avec ${TT()}.</p>
     <div class="row2"><label class="field"><span>Hizb repassés</span><input class="input" id="onb-n" type="number" inputmode="numeric" min="0" max="60" value="${esc(a.n)}"></label><label class="field"><span>+ ${AR('ثمن')} du suivant</span><input class="input" id="onb-t" type="number" inputmode="numeric" min="0" max="7" value="${esc(a.t)}"></label></div>
     <p class="prev" id="onb-prev">${onbPreview(a)}</p>`;
-  else if (key === 'passages') body = `<h2>Tes passages avec ${TT()}</h2><div class="field"><span>Tu l'appelles comment ?</span><div class="opts">${TW_OPTS.map(([v, l, ar]) => optBtn('tw', v, ar ? `${l} <span class="ar" lang="ar">${ar}</span>` : l, a.tw || 'cheikh')).join('')}</div></div><div class="choice">
+  else if (key === 'passages') body = `<h2>Tes passages avec ${TT()}</h2><div class="field"><span>Tu l'appelles comment ?</span><div class="opts">${TW_OPTS.map(([v, l, ar]) => optBtn('tw', v, ar ? (LANG === 'ar' ? ar : `${l} <span class="ar" lang="ar">${ar}</span>`) : l, a.tw || 'cheikh')).join('')}</div></div><div class="choice">
     ${choiceBtn('passMode', 'fixed', 'Des jours fixes', 'Les mêmes jours chaque semaine. Tes jours changent souvent ? Choisis quand même tes jours habituels : tu pourras décaler un passage pour une semaine.', a.passMode)}
     ${choiceBtn('passMode', 'quota', 'Un nombre par semaine', 'Pas de jours précis, quand tu peux.', a.passMode)}
     ${choiceBtn('passMode', 'month', 'Un nombre minimum par mois', 'Pour des passages irréguliers : tu gardes un objectif sur le mois.', a.passMode)}</div>
@@ -2070,17 +2245,18 @@ function renderOnb() {
   } else if (key === 'toi') {
     body = `<h2>Pour finir</h2><div class="field"><span>${fico('pays')}Ton pays</span><select class="input" id="onb-country">${COUNTRIES.map(([v, l]) => `<option value="${v}" ${v === a.country ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
     <div class="field"><span>${fico('civ')}Tu es inscrit au Dar Coran du CIV ?</span><p class="hint">Centre islamique de Villeneuve-d'Ascq.</p><div class="opts">${optBtn('civ', 'yes', 'Oui', a.civ)}${optBtn('civ', 'no', 'Non', a.civ)}</div></div>
-    <div class="field"><span>${fico('stats')}Aider à améliorer l'appli ?</span><p class="hint">Partager des statistiques anonymes. Ton suivi, lui, reste sur ton téléphone.</p><div class="opts">${optBtn('stats', 'yes', 'Oui', a.stats)}${optBtn('stats', 'no', 'Non merci', a.stats)}</div><details class="st-d"><summary>Ce qui est envoyé</summary>${ST_WHAT}</details></div>`;
+    <div class="field"><span>${fico('stats')}Aider à améliorer l'appli ?</span><p class="hint">Partager des statistiques anonymes. Ton suivi, lui, reste sur ton téléphone.</p><div class="opts">${optBtn('stats', 'yes', 'Oui', a.stats)}${optBtn('stats', 'no', 'Non merci', a.stats)}</div><details class="st-d"><summary>Ce qui est envoyé</summary>${ST_WHAT}</details></div>
+    <div class="field"><span>${fico('pal')}Les couleurs de l'appli</span><p class="hint">Tu pourras changer dans Réglages.</p><div class="opts">${PAL.map(([v, l, c]) => optBtn('pal', v, palDot(c) + l, a.pal || 'green')).join('')}</div></div>`;
   } else if (key === 'tah') {
     const tn = tahNext();
-    body = `<h2>Le prochain ${AR('تَعَاهَدُوا')}</h2><p>${esc(cap(fmtLong.format(parseKey(tn.next))))}, dans ${tn.n} jours. Ce jour-là, on récite d'un coup tout ce qu'on a appris.</p>
+    body = `<h2>${LANG === 'ar' ? '<span data-notr>تَعَاهَدُوا القادم</span>' : `Le prochain ${AR('تَعَاهَدُوا')}`}</h2><p>${esc(cap(fmtLong.format(parseKey(tn.next))))}, dans ${tn.n} jours. Ce jour-là, on récite d'un coup tout ce qu'on a appris.</p>
     <div class="field"><span>Tu penses le faire ?</span><div class="opts">${optBtn('tahJoin', 'yes', 'Oui', a.tahJoin)}${optBtn('tahJoin', 'maybe', 'Je ne sais pas encore', a.tahJoin)}${optBtn('tahJoin', 'no', 'Non', a.tahJoin)}</div></div>
     ${a.tahJoin === 'yes' ? `<div class="field"><span>Ton objectif : combien de hizb ?</span><div class="stepper"><button type="button" data-act="onb-step" data-k="tahN" data-d="-1" aria-label="Un de moins">−</button><input class="input" id="onb-tahN" type="number" inputmode="numeric" min="1" max="60" value="${a.tahN}" aria-label="Nombre de hizb à réciter"><button type="button" data-act="onb-step" data-k="tahN" data-d="1" aria-label="Un de plus">+</button></div><p class="prev" id="tah-onb-prev">${tahOnbPreview(a, tn.n)}</p></div>` : ''}`;
   } else if (key === 'recap') body = `<h2>Récapitulatif</h2><p>Vérifie tes réponses. Touche une ligne pour la corriger.</p><dl class="recap">${recapRows(a).filter(r => r && steps().some(x => x[0] === r[0])).map(([s, l, v]) => `<div><div class="rc"><dt>${l}</dt><dd>${esc(v)}</dd></div><button type="button" class="link" data-act="onb-go" data-s="${s}">Modifier</button></div>`).join('')}</dl>`;
   else body = `<h2>Avant de commencer</h2>${rulesList()}`;
   const last = key === 'consignes' || (o.edit && key === 'recap');
   $('#root').innerHTML = `<div class="onb">
-    ${o.step === 0 && !o.edit ? `<div class="onb-hero"><img src="${ICON}" alt="">${wordmark(true)}<p class="hero-q"><span class="ar" lang="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span><br><span class="hero-ref">— Al-Furqān, 32 —</span> <span class="hero-fr">« Pour raffermir ton cœur »</span></p><p>Quelques questions pour adapter l'appli à toi.</p><button type="button" class="link onb-restore" data-act="bk-start">Tu as déjà utilisé l'appli ? J'ai déjà une sauvegarde</button>${isNewHome() ? `<p class="hint mv-hint">Tu utilisais l'appli à l'ancienne adresse ? <a href="${OLD_URL}">Ouvre-la une fois</a> : ton suivi sera transféré ici.</p>` : ''}</div>` : ''}
+    ${o.step === 0 && !o.edit ? `<div class="onb-hero"><img src="${ICON}" alt="">${wordmark(true)}${LANG === 'ar' ? `<p class="hero-q">${BQ_AR}</p>` : `<p class="hero-q"><span class="ar" lang="ar">﴿ لِنُثَبِّتَ بِهِ فُؤَادَكَ ﴾</span><br><span class="hero-ref">— Al-Furqān, 32 —</span> <span class="hero-fr">« Pour raffermir ton cœur »</span></p>`}<p>Quelques questions pour adapter l'appli à toi.</p><button type="button" class="link onb-restore" data-act="bk-start">Tu as déjà utilisé l'appli ? J'ai déjà une sauvegarde</button>${isNewHome() ? `<p class="hint mv-hint">Tu utilisais l'appli à l'ancienne adresse ? <a href="${OLD_URL}">Ouvre-la une fois</a> : ton suivi sera transféré ici.</p>` : ''}</div>` : ''}
     ${o.mig ? '' : `<div><div class="steps">${STEPS.map((s, i) => `<i class="${i <= o.step ? 'on' : ''}"></i>`).join('')}</div><div class="steps-l" style="margin-top:6px">${STEPS.map((s, i) => i === o.step ? `<b>${s[1]}</b>` : `<span>${s[1]}</span>`).join('<span>·</span>')}</div></div>`}
     <div class="onb-card">${o.note ? `<p class="onb-note">${esc(o.note)}</p>` : ''}${body}${o.err ? `<p class="err">${esc(o.err)}</p>` : ''}</div>
     <div class="onb-nav">${o.mig ? '<button type="button" class="btn primary" data-act="onb-next">Valider</button>' : `${o.ret ? '<button type="button" class="btn" data-act="onb-undo">Annuler</button>' : o.edit && key === 'recap' ? '<button type="button" class="btn" data-act="onb-cancel">Annuler</button>' : o.step > 0 ? '<button type="button" class="btn" data-act="onb-back">Retour</button>' : o.edit ? '<button type="button" class="btn" data-act="onb-cancel">Annuler</button>' : ''}<button type="button" class="btn primary" data-act="onb-next">${o.ret ? 'Valider' : last ? (o.edit ? 'Enregistrer' : 'C\'est parti, بسم الله') : key === 'recap' ? 'Tout est bon' : 'Suivant'}</button>`}</div>
@@ -2089,7 +2265,7 @@ function renderOnb() {
 /* depuis le récap : on ne repasse que par les questions que la réponse modifiée touche */
 function onbDeps(key, before, a) {
   if (key === 'buts') { const g0 = before.goals || [], g1 = a.goals || [], out = [], M = { cn: ['sens', 'ou', 'quantites'], cr: ['sens', 'ou', 'quantites'], rev: ['sens', 'revision'], wird: ['revision'] }; ['cn', 'cr', 'rev', 'wird'].filter(x => g0.includes(x) !== g1.includes(x)).forEach(x => out.push(...M[x])); return out; }
-  if (key === 'etape') return before.stage !== a.stage ? ['ou', 'quantites'] : [];
+  if (key === 'etape') return before.stage !== a.stage ? ['ou', 'quantites'] : before.vriw !== a.vriw && aVM(a) ? ['ou'] : [];
   if (key === 'sens') return before.dir !== a.dir || before.rdir !== a.rdir ? ['ou', 'quantites'] : [];
   return [];
 }
@@ -2105,6 +2281,7 @@ function onbRetNext() {
 function onbValidate() {
   const o = V.onb, a = o.a, key = steps()[o.step][0];
   if (key === 'buts' && !a.goals.length) return 'Choisis au moins un objectif.';
+  if (key === 'etape' && needLearn(a) && !a.vriw) return 'Choisis ta riwaya : Hafs ou Warsh.';
   if (key === 'sens' && !a.dir && noHifz(a)) return 'Choisis le sens de ta révision.';
   if (key === 'sens' && !a.dir) return needRev(a) ? `Choisis le sens ${a.stage === 'k1' ? 'de ton hifz' : 'du repassage'}.` : 'Choisis ton sens.';
   if (key === 'ou' && noHifz(a) && !o.mig) { if (aVM(a) && !a.vriw) return 'Choisis ta riwaya : Hafs ou Warsh.'; if (a.stage === 'k1' && !(a.known || []).length) return 'Coche au moins un hizb que tu connais.'; return revStartErr(a); }
@@ -2132,13 +2309,15 @@ function applyOnb() {
   };
   { const tn = tahNext(); if (tn) { if (a.tahJoin === 'yes') cfg.tah.goals[tn.next] = clampInt(a.tahN, 1, 60); else delete cfg.tah.goals[tn.next]; } }
   cfg.vm = aVM(a) && a.vriw ? vmCfgFrom(a, old.vm) : old.vm;
+  cfg.riw = a.vriw || old.riw || '';
   S.cfg = cfg; S.meta = Object.assign({}, S.meta, { kahfAsked: true });
   if (vmOn() && (!cfg.vm.rev || !rHas(vmLearned(), cfg.vm.rev))) cfg.vm.rev = vmRevAfter(vmLearned(), cfg.vm.rev ? cfg.vm.rev - 1 : null);
   cfg.base8 = aE8(a) - hSum(t, '9999-12-31');
   cfg.rev.anchor = anchorFor(a.rh || pool[0], a.rn, t, revCount(t));
   cfg.pass.anchor = anchorFor(a.prh || pool[0], a.prn, t, prCount(t));
-  S.meta = Object.assign({}, S.meta, { rulesSeen: true });
+  S.meta = Object.assign({}, S.meta, { rulesSeen: true, pal: a.pal === 'rose' ? 'rose' : 'green' });
   S.cfg.stats = old.stats;
+  if (isK1()) { const n = Math.floor(learned8() / 8), pl = poolList(); S.meta = Object.assign({}, S.meta, { hzCel: (S.meta.hzCel || []).filter(h => pl.includes(h)), mileTop: Math.min(S.meta.mileTop || 0, MILES.filter(x => x <= n).pop() || 0) }); }
   save();
   if (a.stats && a.stats !== old.stats) stSet(a.stats); else if (statsOn()) stSend('profil', '');
   const was = V.onb.edit, mig = V.onb.mig; V.onb = null; V.sel = t;
@@ -2256,11 +2435,11 @@ function transferSheet() {
    et au plus une fois par jour un résumé d'activité (jours ouverts, objectifs validés). Jamais de nom, de hizb précis ni de notes. */
 const ST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf_h0peNWP3gClSU-cVGRl-RTfeNMNuumggWCRoMGGkAUSnCg/formResponse';
 const ST_F = { id: 756834206, type: 414945839, version: 509973222, pays: 181111970, civ: 2096245128, profil: 675067284, activite: 329273590 };
-const APP_V = '2026.11' + (STORE === 'lnthbt-v1' ? '' : '-test');
+const APP_V = '2026.12' + (STORE === 'lnthbt-v1' ? '' : '-test');
 const statsOn = () => !!(S.cfg && S.cfg.stats === 'yes');
 function stProfil() {
   const c = C(), g = [c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('new')) && 'cn', c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('rev')) && 'cr', c.rev.on && 'rev', c.wird.on && 'wird'].filter(Boolean);
-  return [`obj=${g.join('+') || '-'}`, `etape=${c.stage}`, `sens=${c.dir}`, `rev_sens=${revDir()}`, c.vm && c.vm.riw ? `riwaya=${c.vm.riw}` : '', c.pass.on ? `passages=${c.pass.mode}` : '', `ens=${c.tw || 'cheikh'}`, c.rev.on ? `rev=${c.rev.mode}:${c.rev.qty || c.rev.tour}` : '', c.wird.on ? `wird=${c.wird.qty}${c.wird.unit === 'hizb' ? 'h' : 'p'}` : '', `kahf=${c.kahf.on ? c.kahf.mode : 'non'}`, `appris=${Math.floor(learned8() / 8)}`].filter(Boolean).join(';');
+  return [`obj=${g.join('+') || '-'}`, `etape=${c.stage}`, `sens=${c.dir}`, `rev_sens=${revDir()}`, riwOf() ? `riwaya=${riwOf()}` : '', c.pass.on ? `passages=${c.pass.mode}` : '', `ens=${c.tw || 'cheikh'}`, c.rev.on ? `rev=${c.rev.mode}:${c.rev.qty || c.rev.tour}` : '', c.wird.on ? `wird=${c.wird.qty}${c.wird.unit === 'hizb' ? 'h' : 'p'}` : '', `kahf=${c.kahf.on ? c.kahf.mode : 'non'}`, `appris=${Math.floor(learned8() / 8)}`].filter(Boolean).join(';');
 }
 function stActivite() {
   const t = todayKey(), y = addDays(t, -1), opens = (S.meta.opens || []).filter(d => d > addDays(t, -7)).length;
@@ -2273,6 +2452,47 @@ function stSend(type, extra) {
   const body = new URLSearchParams(), put = (k, v) => body.append('entry.' + ST_F[k], v == null ? '' : String(v));
   put('id', S.meta.sid); put('type', type); put('version', APP_V); put('pays', C().country || 'FR'); put('civ', C().civ || 'yes'); put('profil', stProfil()); put('activite', extra || '');
   return fetch(ST_URL, { method: 'POST', mode: 'no-cors', body }).then(() => true, () => false);
+}
+/* « Nous écrire » : un message (problème, idée, mot, autre) vers un Google Forms à part : Type, Message, Contact, Infos techniques.
+   Rien ne part sans « Envoyer » ; le contact est facultatif ; les infos techniques se décochent (jamais de nom ni de notes).
+   Le message attend dans S.meta.msgOut sans réseau, ou tant que le formulaire n'est pas branché (MSG.url vide), puis part tout seul. */
+const MSG = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdumpzA5y5-XyJnhjlvdr0Gm6LHUiCC8n0eI9Xs9gdKKcR2Pw/formResponse', f: { type: 1683603831, msg: 1067282977, contact: 1918949777, info: 1337767066 } };
+/* « Type » est une liste déroulante dans le formulaire : on envoie exactement ces textes, sinon Google refuse le message sans prévenir */
+const MSG_T = { probleme: 'Un problème', idee: 'Une idée', mot: 'Un mot', autre: 'Autre' };
+const msgNew = () => !(S.meta && S.meta.msgSeen) && todayKey() < '2027-02-01';
+function msgInfo() {
+  const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) ? 'iOS ' + ((ua.match(/OS (\d+)[_.](\d+)/) || []).slice(1, 3).join('.')) : '', and = (ua.match(/Android [\d.]+/) || [''])[0];
+  const br = /CriOS|Chrome/.test(ua) ? 'Chrome' : /FxiOS|Firefox/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : 'autre';
+  let inst = 'navigateur'; try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) inst = 'installée'; } catch (e) {}
+  return [`version=${APP_V}`, `appareil=${ios || and || 'autre'}`, `navigateur=${br}`, `mode=${inst}`, `ecran=${innerWidth}x${innerHeight}`, `langue=${LANG}`, `onglet=${V.tab || 'jour'}`, S.cfg ? stProfil() : 'sans profil'].join(';');
+}
+let msgBusy = false;
+function msgFlush() {
+  const out = (S.meta && S.meta.msgOut) || [];
+  if (msgBusy || !out.length || !MSG.url || !navigator.onLine) return Promise.resolve(false);
+  msgBusy = true;
+  return Promise.all(out.map(m => {
+    const body = new URLSearchParams(), put = (k, v) => body.append('entry.' + MSG.f[k], v || '');
+    put('type', MSG_T[m.type] || MSG_T.autre); put('msg', m.msg); put('contact', m.contact); put('info', m.info);
+    return fetch(MSG.url, { method: 'POST', mode: 'no-cors', body }).then(() => m.id, () => null);
+  })).then(ids => {
+    msgBusy = false; const sent = ids.filter(Boolean);
+    if (sent.length) { S.meta = Object.assign({}, S.meta, { msgOut: (S.meta.msgOut || []).filter(m => !sent.includes(m.id)) }); save(); }
+    if ((S.meta.msgOut || []).some(m => !out.some(o => o.id === m.id))) msgFlush();
+    return sent.length > 0;
+  });
+}
+function msgSheet(s) {
+  if (s.done) return `<div class="msg-done"><div class="msg-ic">${ICON_CHECK}</div><h2>${s.done === 'sent' ? 'Message envoyé' : 'Message gardé'}</h2><p class="msg-dua" lang="ar" data-notr>جزاك الله خيرًا</p>
+    <p class="hint">${s.done === 'sent' ? `On lit chaque message. Si tu as laissé un contact, on te répond bientôt, ${LANG === 'ar' ? 'إن شاء الله' : AR('إن شاء الله')}.` : 'Il partira tout seul dès que possible.'}</p></div>
+    <div class="acts"><button type="button" class="btn primary" data-act="close">Fermer</button></div>`;
+  const ph = { probleme: "Que s'est-il passé ? Sur quel écran ?", idee: "Ton idée pour l'appli…", mot: 'Ton message…', autre: 'Ton message…' }[s.type];
+  return `<div class="sh-head"><div><h2>Nous écrire</h2><p class="hint">Un souci, une idée, un mot : ton message arrive à l'équipe de l'appli. On lit tout.</p></div></div>
+    <div class="field"><span>C'est…</span><div class="opts" style="display:grid;grid-template-columns:1fr 1fr">${Object.entries(MSG_T).map(([v, l]) => `<button type="button" class="opt" data-act="msg-type" data-v="${v}" aria-pressed="${s.type === v}">${l}</button>`).join('')}</div></div>
+    <label class="field"><span>Ton message</span><textarea class="input" id="msg-text" rows="4" maxlength="1500" placeholder="${ph}">${esc(s.text)}</textarea>${s.err ? `<p class="err">${esc(s.err)}</p>` : ''}</label>
+    <label class="field"><span>Pour qu'on te réponde (facultatif)</span><input class="input" id="msg-contact" maxlength="120" autocomplete="off" placeholder="E-mail ou téléphone" value="${esc(s.contact)}"><p class="hint">Laisse vide pour rester anonyme.</p></label>
+    <div class="switch-row"><div><b>Joindre les infos techniques</b><small>Version de l'appli, type de téléphone, langue et réglages. Ni ton nom ni tes notes.</small></div><button type="button" class="switch" role="switch" aria-checked="${s.tech}" data-act="msg-tech" aria-label="Joindre les infos techniques"></button></div>
+    <div class="acts"><button type="button" class="btn" data-act="close">Annuler</button><button type="button" class="btn primary" data-act="msg-send">Envoyer</button></div>`;
 }
 /* à l'ouverture : note le jour, et envoie le résumé de la veille une fois par jour */
 function stDaily() {
@@ -2307,7 +2527,7 @@ function tourSteps() {
     { sel: '.strip', t: 'Ta semaine', x: 'Touche un jour pour le revoir ou rattraper un oubli. Vert : réussi, orange : commencé, rouge : en dessous du minimum.' },
     { sel: '.wbar', t: 'Tes passages de la semaine', x: 'Un trait par passage prévu, qui se remplit à chaque passage. Vert quand l\'objectif de la semaine est atteint, orange le dernier jour s\'il en manque.' },
     { sel: 'article.goal[style*="c-rev"]', t: 'Révision perso', x: '+½ à chaque demi-hizb récité, ✓ pour tout valider d\'un coup. « Réviser d\'autres hizb » pour renforcer ceux qui sont fragiles.' },
-    { sel: 'article.goal[style*="c-prof"]', t: 'Passage avec ' + TT(), x: 'Après ton passage, touche Nouveau ou Révision, puis indique où tu t\'es arrêté.' },
+    { sel: 'article.goal[style*="c-prof"], .np', t: 'Passage avec ' + TT(), x: 'Après ton passage, touche Nouveau ou Révision, puis indique où tu t\'es arrêté.' },
     { sel: 'article.goal[style*="c-wird"]', t: 'Wird', x: 'Ta lecture du jour dans le mushaf. Elle compte pour valider ta journée.' }
   ].filter(x => document.querySelector(x.sel));
   /* les onglets : l'appli bascule elle-même dessus */
@@ -2380,6 +2600,7 @@ document.addEventListener('click', e => {
       if (key === 'vriw') { a.vriw = v; V.onb.err = ''; if (a.vmig && !a.vEdited) vmMigApply(a); renderOnb(); break; }
       if (v === 'true' || v === 'false') v = v === 'true'; else if (/^\d+$/.test(v) && !['stage', 'dir', 'rdir', 'passMode', 'revMode', 'wUnit', 'wScope', 'kahf', 'civ', 'tw', 'stats'].includes(key)) v = +v;
       a[key] = v;
+      if (key === 'pal') applyLook();
       if (key === 'rdir' && noHifz(a)) a.dir = v;
       if (key === 'stage' && v !== 'k1' && !V.onb.edit) { a.n = '0'; a.t = '0'; }
       if (key === 'wUnit') a.wQty = v === 'hizb' ? 1 : 4;
@@ -2460,6 +2681,7 @@ document.addEventListener('click', e => {
     case 'ps-more': s.revN += 2; s.checked = passGroups(s).map((g, i) => s.checked[i] != null ? s.checked[i] : true); renderSheet(); break;
     case 'ps-rate': { const h = b.dataset.hz, v = +b.dataset.s; s.rates[h] = s.rates[h] === v ? 0 : v; renderSheet(); break; }
     case 'ps-save': if (!s.pk) break; if (savePass() === false) { toast('Indique le verset où tu t\'es arrêté.'); break; } closeSheet(); break;
+    case 'mile-ok': closeMile(); break;
     case 'ps-del': {
       if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Toucher à nouveau pour supprimer'; break; }
       setLog(s.d, { pass: null }); closeSheet(); toast('Passage supprimé'); break;
@@ -2576,6 +2798,19 @@ document.addEventListener('click', e => {
     }
     case 'kn-clear': { const x = knownCtx(); if (x) { x.set([]); x.redraw(); } break; }
     case 'look': S.meta = Object.assign({}, S.meta, { look: b.dataset.v }); save(); applyLook(); renderSheet(); render(); break;
+    case 'pal': S.meta = Object.assign({}, S.meta, { pal: b.dataset.v }); save(); applyLook(); renderSheet(); render(); break;
+    case 'msg-open': S.meta = Object.assign({}, S.meta, { msgSeen: true }); save(); openSheet({ kind: 'msg', type: 'probleme', text: '', contact: '', tech: true, done: null, err: '' }); break;
+    case 'msg-type': if (s && s.kind === 'msg') { s.type = b.dataset.v; renderSheet(); } break;
+    case 'msg-tech': if (s && s.kind === 'msg') { s.tech = !s.tech; renderSheet(); } break;
+    case 'msg-send': {
+      if (!s || s.kind !== 'msg' || s.done) break;
+      const tx = (s.text || '').trim(); if (tx.length < 3) { s.err = 'Écris quelques mots.'; renderSheet(); break; }
+      const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: s.type, msg: tx.slice(0, 1500), contact: (s.contact || '').trim().slice(0, 120), info: s.tech ? msgInfo() : '' };
+      S.meta = Object.assign({}, S.meta, { msgOut: (S.meta.msgOut || []).concat(m) }); save();
+      s.done = MSG.url && navigator.onLine ? 'sent' : 'kept'; s.err = ''; renderSheet(); msgFlush(); break;
+    }
+    case 'riw': if (!vmOn()) { C().riw = b.dataset.v; save(); renderSheet(); render(); } break;
+    case 'riw-set': { const v = b.dataset.v; S.meta = Object.assign({}, S.meta, { riwAsked: true }); if (v && !vmOn()) C().riw = v; save(); render(); toast(v ? 'C\'est noté, بارك الله فيك' : 'Tu pourras la choisir dans Réglages.'); break; }
     case 'wipe': {
       if (!s.armed) { s.armed = true; renderSheet(); break; }
       S = blank(); save(); V.sheet = null; $('#back').hidden = true; V.onb = null; render(); break;
@@ -2612,6 +2847,7 @@ function onInput(e) {
   if (s && s.kind === 'remind' && el.id === 'rm-hm') { if (RM_SLOTS.includes(el.value)) { s.hm = el.value; const a = $('#rm-add'); if (a) a.href = remindHref(s.hm); } return; }
   if (s && s.kind === 'pass' && el.id && el.id.startsWith('ps-err-')) s.errs[el.dataset.hz] = el.value;
   if (s && s.kind === 'hz' && el.id === 'hz-note') saveHzNote();
+  if (s && s.kind === 'msg') { if (el.id === 'msg-text') s.text = el.value; else if (el.id === 'msg-contact') s.contact = el.value; }
 }
 /* iPhone : quand un champ est actif (clavier ou sélecteur ouvert), le premier appui sur un bouton
    ferme le clavier, la page bouge et l'appui se perd. On garde le champ actif jusqu'au clic,
@@ -2627,10 +2863,12 @@ document.addEventListener('click', e => {
 document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#mile').hidden) { closeMile(); return; }
   if (e.key === 'Escape' && V.sheet) closeSheet();
   if (e.key === 'Enter' && e.target.id === 'pt-in') { e.preventDefault(); const b = document.querySelector('[data-act="pt-add"]'); if (b) b.click(); }
 });
 $('#back').addEventListener('click', e => { if (e.target.id === 'back') closeSheet(); });
+$('#mile').addEventListener('click', e => { if (e.target.id === 'mile') closeMile(); });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   const t = todayKey(); if (t !== V.lastToday) { if (V.sel === V.lastToday) V.sel = t; V.lastToday = t; if (!V.sheet) render(); }
@@ -2643,6 +2881,8 @@ render();
 if (V.transferMsg) { toast(V.transferMsg); V.transferMsg = null; }
 if (V.openTransfer) { V.openTransfer = false; openSheet({ kind: 'transfer' }); }
 stDaily();
+msgFlush();
+window.addEventListener('online', () => { msgFlush(); });
 })();
 </script>
 
