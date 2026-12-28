@@ -647,6 +647,8 @@ textarea.input { height: auto; min-height: 92px; padding: 10px 12px; resize: ver
 .mut-l .ar-i { font-size: 15px; }
 .mut-i { position: relative; display: inline-flex; } .mut-i svg { width: 17px; height: 17px; }
 .mut-i.on::after { content: ""; position: absolute; top: -3px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--surface); }
+.mut-new p { margin: 6px 0 0; } .mut-new .mut-l { min-height: 0; margin: 0; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; vertical-align: middle; font-size: 12.5px; } .mut-new b .beta { display: inline-block; }
+.mut-new .try { padding: 9px 12px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 13%, transparent); } .mut-new .try strong { display: block; font-weight: 650; }
 .beta { display: inline-block; vertical-align: middle; margin-inline-start: 8px; padding: 2px 9px; border-radius: 99px; font-family: var(--f-body, inherit); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0; color: var(--fg); background: color-mix(in srgb, var(--warn) 24%, transparent); }
 .mut-n { flex: none; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--muted) 5%, var(--surface)); }
 .mut-n > button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 8px 13px; border: 0; background: none; text-align: start; color: var(--fg); font-size: 13.5px; font-weight: 600; } .mut-n > button span { flex: 1; min-width: 0; }
@@ -1199,11 +1201,11 @@ function dayView() {
   if (c.pass.on && !tday) cards.push(passCard(k, future));
   if (c.wird.on) cards.push(wirdCard(k, future));
   if (kahfObj(k)) cards.push(kahfCard(k, future));
-  const fri = isFri(k) && k >= c.created;
-  const ask = fri && k === t && !c.kahf.on && !S.meta.kahfAsked ? kahfAsk() : k === t && riwDue() ? riwAsk() : k === t && !c.stats && !S.meta.statsAsked && S.meta.tourSeen ? statsAsk() : '';
+  const fri = isFri(k) && k >= c.created, nxt = c.pass.on && !tday ? nextPass(k, future) : '', mh = cards.join('') + nxt;
+  const ask = fri && k === t && !c.kahf.on && !S.meta.kahfAsked ? kahfAsk() : k === t && riwDue() ? riwAsk() : k === t && mutDue(mh) ? mutAsk(mh) : k === t && !c.stats && !S.meta.statsAsked && S.meta.tourSeen ? statsAsk() : '';
   return `${fri ? hadithCard(k) : ''}${banners(k)}${win}${ask}<section><div class="sec-head"><h2>Objectifs du jour</h2><span>${os.length ? `${doneN} sur ${os.length} terminés` : ''}</span></div>
     ${cards.filter(Boolean).join('') || (c.pass.on && !tday ? '<p class="note">Pas d\'objectif aujourd\'hui.</p>' : '<p class="note">Aucun objectif actif. Active-les dans les réglages.</p>')}${tOut && c.civ !== 'no' && !future && k >= c.created ? `<button type="button" class="link" data-act="tah-did">J'ai participé à ${AR('تعاهدوا')}</button>` : ''}</section>
-    ${c.pass.on && !tday ? nextPass(k, future) : ''}
+    ${nxt}
     <p class="foot">${statsOn() ? 'Ton suivi reste sur ce téléphone. Seules des statistiques anonymes sont envoyées.' : 'Tes données restent sur ce téléphone, dans ce navigateur.'}</p>
     <p class="foot foot-msg"><button type="button" class="link" data-act="msg-open">Un souci, une idée ? Écris-nous</button></p>`;
 }
@@ -1385,6 +1387,14 @@ const riwDue = () => { const c = C(); return !!c && (c.pass.on || c.rev.on) && !
 function riwAsk() {
   return `<div class="banner kask"><div><b>Ta riwaya ?</b>Pour afficher le début de chaque hizb, comme dans ton mushaf.</div>
     <div class="kask-acts"><button type="button" class="btn primary" data-act="riw-set" data-v="hafs">Hafs</button><button type="button" class="btn primary" data-act="riw-set" data-v="warsh">Warsh</button><button type="button" class="link" data-act="riw-set" data-v="">Je ne sais pas</button></div></div>`;
+}
+/* annonce des متشابهات, une seule fois, et seulement si le bouton est sur la page (html) */
+const mutDue = html => !!S.meta.tourSeen && !S.meta.mutSeen && html.includes('data-act="mut-open"');
+function mutAsk(html) {
+  return `<div class="banner kask mut-new"><div><b>${LANG === 'ar' ? 'جديد، المتشابهات' : 'Nouveau, les ' + AR('متشابهات')}</b><p>Ce sont les versets qui se ressemblent et qu'on mélange facilement. Avant d'apprendre ou de réviser, regarde ceux que tu risques de confondre.</p>
+    <p><span>Le bouton est en bas de tes cartes</span> <span class="mut-l"><span class="mut-i">${ICON_MUT}</span>${AR('متشابهات')}</span></p>
+    <p class="try"><strong>C'est encore à l'essai</strong><span>« Bêta » veut dire que ce n'est pas fini. La liste n'a pas encore été relue par un cheikh et peut contenir des erreurs. En cas de doute, fie-toi au moushaf et à ${TT()}. Tu peux signaler une erreur sous chaque verset.</span></p></div>
+    <div class="kask-acts"><button type="button" class="btn primary" data-act="mut-open" data-src="${html.includes('data-src="rev"') ? 'rev' : 'pass'}">Voir</button><button type="button" class="btn" data-act="mut-ok">J'ai compris</button></div></div>`;
 }
 function kahfAsk() {
   return `<div class="banner kask"><div><b>Sourate Al-Kahf chaque vendredi ?</b>Ajoute-la à ton suivi du vendredi. Tu peux la compter comme objectif du jour, ou en bonus, sans rouge.</div>
@@ -2613,7 +2623,7 @@ function transferSheet() {
    et au plus une fois par jour un résumé d'activité (jours ouverts, objectifs validés). Jamais de nom, de hizb précis ni de notes. */
 const ST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf_h0peNWP3gClSU-cVGRl-RTfeNMNuumggWCRoMGGkAUSnCg/formResponse';
 const ST_F = { id: 756834206, type: 414945839, version: 509973222, pays: 181111970, civ: 2096245128, profil: 675067284, activite: 329273590 };
-const APP_V = '2026.12.2' + (STORE === 'lnthbt-v1' ? '' : '-test');
+const APP_V = '2026.12.3' + (STORE === 'lnthbt-v1' ? '' : '-test');
 const statsOn = () => !!(S.cfg && S.cfg.stats === 'yes');
 function stProfil() {
   const c = C(), g = [c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('new')) && 'cn', c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('rev')) && 'cr', c.rev.on && 'rev', c.wird.on && 'wird'].filter(Boolean);
@@ -2979,7 +2989,8 @@ document.addEventListener('click', e => {
     case 'look': S.meta = Object.assign({}, S.meta, { look: b.dataset.v }); save(); applyLook(); renderSheet(); render(); break;
     case 'pal': S.meta = Object.assign({}, S.meta, { pal: b.dataset.v }); save(); applyLook(); renderSheet(); render(); break;
     case 'msg-open': S.meta = Object.assign({}, S.meta, { msgSeen: true }); save(); openSheet({ kind: 'msg', type: 'probleme', text: '', contact: '', tech: true, done: null, err: '' }); break;
-    case 'mut-open': { const m = V.mut && V.mut[b.dataset.src]; if (m) openSheet({ kind: 'mut', tit: m.tit, parts: m.parts, f: 'all', o: 0, a: 0, i: false }); break; }
+    case 'mut-ok': S.meta = Object.assign({}, S.meta, { mutSeen: true }); save(); render(); break;
+    case 'mut-open': { const m = V.mut && V.mut[b.dataset.src]; if (m && !S.meta.mutSeen) { S.meta = Object.assign({}, S.meta, { mutSeen: true }); save(); render(); } if (m) openSheet({ kind: 'mut', tit: m.tit, parts: m.parts, f: 'all', o: 0, a: 0, i: false }); break; }
     case 'mut-riw': if (!vmOn()) { C().riw = b.dataset.v; S.meta = Object.assign({}, S.meta, { riwAsked: true }); save(); renderSheet(); } break;
     case 'mut-retry': s.err = false; renderSheet(); break;
     case 'mut-f': s.f = b.dataset.f; s.o = 0; renderSheet(); break;

@@ -1,5 +1,5 @@
 // hors ligne : la page et les icônes sont gardées en cache, mise à jour en arrière-plan
-const CACHE = 'lnthbt-39725163';
+const CACHE = 'lnthbt-d5da51f3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 // متشابهات : gardées dès la première ouverture, et reprises de l'ancien cache quand l'appli change de version
 const DATA = ["./mut-hafs-1819ab04.json", "./mut-warsh-46e91f98.json"];
