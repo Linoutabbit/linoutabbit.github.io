@@ -642,6 +642,9 @@ textarea.input { height: auto; min-height: 92px; padding: 10px 12px; resize: ver
 .mile.full { background: radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--gold) 16%, var(--surface)), var(--surface) 72%); }
 .mile.full .mile-ring svg { filter: drop-shadow(0 0 9px color-mix(in srgb, var(--gold) 50%, transparent)); }
 /* متشابهات : bouton discret au bas des cartes, liste repliée (une ligne ouverte à la fois) */
+.ptw { display: flex; flex-direction: column; min-width: 0; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.ptw .ptile { flex: 1; border: 0; border-radius: 0; background: none; } .ptw .mut-l { margin: 0 12px; padding: 4px 0; min-height: 40px; border-top: 1px solid var(--line); }
+.np-v .mut-l { margin: 0; min-height: 34px; }
 .foot-l { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
 .mut-l { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 0 4px 6px; margin-inline-start: auto; border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
 .mut-l .ar-i { font-size: 15px; }
@@ -656,6 +659,8 @@ textarea.input { height: auto; min-height: 92px; padding: 10px 12px; resize: ver
 .mut-d { display: flex; flex-direction: column; gap: 9px; padding: 0 13px 13px; padding-inline-start: 42px; } .mut-d p { margin: 0; font-size: 13.5px; line-height: 1.5; } .mut-d a { color: var(--accent); font-weight: 600; }
 .mut-f { grid-template-columns: repeat(3, 1fr); flex: none; } .mut-f button { font-size: 13.5px; white-space: nowrap; } .mut-f em { font-style: normal; font-weight: 500; opacity: .75; margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
 .mut-h { margin: 4px 0 -6px; font-size: 13px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
+.mut-p { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-size: 12px; font-weight: 700; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.mut-h.new { color: var(--accent); } .mt.add { box-shadow: none; } .mv-t i.add { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
 .mut-z { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .mut-L { flex: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
 .mt { border-top: 1px solid var(--line); } .mt:first-child { border-top: 0; } .mt.c { border-inline-start: 3px solid var(--warn); } .mt.m { border-inline-start: 3px solid var(--good); } .mt.c .mt-h, .mt.m .mt-h, .mt.c .mt-b, .mt.m .mt-b { padding-inline-start: 9px; } .mt.o { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
@@ -1324,13 +1329,12 @@ function nextPass(k, future) {
   if (!p.on || p.mode !== 'fixed' || isPassDay(k) || passOf(k)) return '';
   const nd = nextPassDay(k > t ? k : t); if (!nd) return '';
   const td = tileData(nd), dt = parseKey(nd);
-  const row = (lab, d) => d ? `<div class="np-row"><span class="np-k">${lab}</span><span class="np-v"><span class="ar" lang="ar">${d.ar}</span>${d.deb ? `<span class="hz-deb" lang="ar" dir="rtl" data-notr>${d.deb}…</span>` : ''}<small>${esc(d.sm)}</small></span></div>` : '';
+  const row = (lab, d, x) => d ? `<div class="np-row"><span class="np-k">${lab}</span><span class="np-v"><span class="ar" lang="ar">${d.ar}</span>${d.deb ? `<span class="hz-deb" lang="ar" dir="rtl" data-notr>${d.deb}…</span>` : ''}<small>${esc(d.sm)}</small>${mutPassLine(x, nd)}</span></div>` : '';
   const hzs = vmOn() ? [] : [...new Set([td.new && td.new.hz, td.rev && td.rev.hz].filter(Boolean))], pts = []; hzs.forEach(h => (hzRec(h).pts || []).slice(-2).forEach(x => pts.push({ h, t: x.t })));
   return `<section class="np"><div class="sec-head"><h2>Prochain passage</h2><span>${DOW_LONG[dt.getDay()]} ${esc(fmtDM.format(dt))}</span></div>
-    <div class="np-box"><p class="np-sub">${ICON_CAL}Avec ${TT()} · à préparer</p>${row(isK1() ? 'Nouveau' : 'Suite de la khatma', td.new)}${row('Révision', td.rev)}${pts.length ? `<div class="sub"><b>Points à revoir</b><ul class="pts">${pts.map(x => `<li><span class="ar" lang="ar">حزب ${x.h}</span><span>${esc(x.t)}</span></li>`).join('')}</ul></div>` : ''}${footL('', mutLine('pass', nd, 'ton passage', () => mutPass(nd)))}</div>
+    <div class="np-box"><p class="np-sub">${ICON_CAL}Avec ${TT()} · à préparer</p>${row(isK1() ? 'Nouveau' : 'Suite de la khatma', td.new, 'new')}${row('Révision', td.rev, 'rev')}${pts.length ? `<div class="sub"><b>Points à revoir</b><ul class="pts">${pts.map(x => `<li><span class="ar" lang="ar">حزب ${x.h}</span><span>${esc(x.t)}</span></li>`).join('')}</ul></div>` : ''}</div>
     ${!future ? `<button type="button" class="link" data-act="pass-open">J'ai eu un passage aujourd'hui quand même</button>` : ''}</section>`;
 }
-const footL = (a, b) => a || b ? `<div class="foot-l">${a}${b}</div>` : '';
 function passCard(k, future) {
   const c = C(), p = c.pass, lg = passOf(k), t = todayKey(), mode = p.mode, paused = inPause(k, 'pass');
   if (mode === 'fixed' && !isPassDay(k) && !lg) return ''; /* jour sans passage : voir nextPass(), sous les objectifs */
@@ -1353,7 +1357,7 @@ function passCard(k, future) {
       <div class="acts"><button type="button" class="btn" data-act="pass-open">Modifier le passage</button></div>`;
   } else {
     body = `<h3>${future ? 'À préparer' : 'Au programme'}</h3>${future ? '' : '<p class="hint tl-h">Touche ce que tu as fait avec ' + TT() + '.</p>'}${prepBlock(k, !future)}${future || passTiles(k, null, false) ? '' : `<div class="acts"><button type="button" class="btn validate" data-act="pass-open">${ICON_CHECK} J'ai eu mon passage</button></div>`}
-      ${footL(mode === 'fixed' && k >= t ? '<button type="button" class="link" data-act="move-open">Décaler ce passage</button>' : '', paused ? '' : mutLine('pass', k, 'ton passage', () => mutPass(k)))}`;
+      ${mode === 'fixed' && k >= t ? '<button type="button" class="link" data-act="move-open">Décaler ce passage</button>' : ''}`;
   }
   return `<article class="goal ${st}" style="--cat:var(--c-prof)"><div class="goal-top"><span class="chip">Passage avec ${TT()}</span>${tag}</div>${quotaHint}${body}</article>`;
 }
@@ -1391,10 +1395,10 @@ function riwAsk() {
 /* annonce des متشابهات, une seule fois, et seulement si le bouton est sur la page (html) */
 const mutDue = html => !!S.meta.tourSeen && !S.meta.mutSeen && html.includes('data-act="mut-open"');
 function mutAsk(html) {
-  return `<div class="banner kask mut-new"><div><b>${LANG === 'ar' ? 'جديد، المتشابهات' : 'Nouveau, les ' + AR('متشابهات')}</b><p>Ce sont les versets qui se ressemblent et qu'on mélange facilement. Avant d'apprendre ou de réviser, regarde ceux que tu risques de confondre.</p>
-    <p><span>Le bouton est en bas de tes cartes</span> <span class="mut-l"><span class="mut-i">${ICON_MUT}</span>${AR('متشابهات')}</span></p>
+  return `<div class="banner kask mut-new"><div><b>${LANG === 'ar' ? 'جديد، المتشابهات' : 'Nouveau, les ' + AR('متشابهات')}</b><p>Ce sont les versets qui se ressemblent et qu'on mélange facilement. Avant d'apprendre ou de réviser, l'appli te montre ceux qui ressemblent à d'autres versets que tu connais déjà.</p>
+    <p><span>Le bouton est sous chaque partie</span> <span class="mut-l"><span class="mut-i">${ICON_MUT}</span>${AR('متشابهات')}</span></p>
     <p class="try"><strong>C'est encore à l'essai</strong><span>« Bêta » veut dire que ce n'est pas fini. La liste n'a pas encore été relue par un cheikh et peut contenir des erreurs. En cas de doute, fie-toi au moushaf et à ${TT()}. Tu peux signaler une erreur sous chaque verset.</span></p></div>
-    <div class="kask-acts"><button type="button" class="btn primary" data-act="mut-open" data-src="${html.includes('data-src="rev"') ? 'rev' : 'pass'}">Voir</button><button type="button" class="btn" data-act="mut-ok">J'ai compris</button></div></div>`;
+    <div class="kask-acts"><button type="button" class="btn primary" data-act="mut-open" data-src="${(html.match(/data-act="mut-open" data-src="(\w+)"/) || [])[1]}">Voir</button><button type="button" class="btn" data-act="mut-ok">J'ai compris</button></div></div>`;
 }
 function kahfAsk() {
   return `<div class="banner kask"><div><b>Sourate Al-Kahf chaque vendredi ?</b>Ajoute-la à ton suivi du vendredi. Tu peux la compter comme objectif du jour, ou en bonus, sans rouge.</div>
@@ -1780,8 +1784,8 @@ function tileData(k) {
 function passTiles(k, s, inSheet, clickable = true) {
   const td = tileData(k), k1 = isK1();
   const sel = x => !!s && (s.pk === 'both' || s.pk === x);
-  const tile = (x, lab, d) => d ? (clickable ? `<button type="button" class="ptile ${sel(x) ? 'on' : ''}" data-act="${inSheet ? 'ps-kind' : 'pass-open'}" data-v="${x}" aria-pressed="${sel(x)}">` : '<div class="ptile">') + `<span class="pt-l">${lab}</span><span class="ar" lang="ar">${d.ar}</span>${d.deb ? `<span class="pt-deb" lang="ar" dir="rtl" data-notr>${d.deb}…</span>` : ''}<small>${esc(d.sm)}</small>${clickable && !inSheet ? '<span class="pt-go">Valider ›</span>' : ''}${clickable ? '</button>' : '</div>'}` : '';
-  const html = tile('new', k1 ? 'Nouveau' : 'Suite de la khatma', td.new) + tile('rev', 'Révision', td.rev);
+  const tile = (x, lab, d) => d ? (clickable ? `<button type="button" class="ptile ${sel(x) ? 'on' : ''}" data-act="${inSheet ? 'ps-kind' : 'pass-open'}" data-v="${x}" aria-pressed="${sel(x)}">` : '<div class="ptile">') + `<span class="pt-l">${lab}</span><span class="ar" lang="ar">${d.ar}</span>${d.deb ? `<span class="pt-deb" lang="ar" dir="rtl" data-notr>${d.deb}…</span>` : ''}<small>${esc(d.sm)}</small>${clickable && !inSheet ? '<span class="pt-go">Valider ›</span>' : ''}${clickable ? '</button>' : '</div>'}` : '', wrap = (x, h) => { const m = h && !inSheet ? mutPassLine(x, k) : ''; return m ? `<div class="ptw">${h}${m}</div>` : h; };
+  const html = wrap('new', tile('new', k1 ? 'Nouveau' : 'Suite de la khatma', td.new)) + wrap('rev', tile('rev', 'Révision', td.rev));
   return html ? `<div class="ptiles ${td.new && td.rev ? '' : 'one'}">${html}</div>` : '';
 }
 
@@ -1935,10 +1939,10 @@ function mutData() {
 /* morceau d'un hizb, de x à y (0 à 1), en versets */
 const hzPart = (R, h, x, y) => { const [a, b] = hzG(R, h); return [x <= 0 ? a : verseAt(R, h, x), y >= 1 ? b : verseAt(R, h, y) - 1]; };
 /* tout ce qui est déjà appris, en versets, dans la riwaya de l'élève */
-function mutLearned() {
-  if (vmOn()) return vmLearned();
+function mutLearned(before) {
+  if (vmOn()) return vmLearned(before);
   const R = QR(riwOf()); if (!isK1()) return [[1, R.total]];
-  return memo('ML' + riwOf(), () => { const e = prog8(), sq = seqList(), i = Math.floor(e / 8), L = knownArr().concat(sq.slice(0, i)).map(h => hzG(R, h)); if (e % 8 && sq[i]) L.push(hzPart(R, sq[i], 0, (e % 8) / 8)); return rNorm(L); });
+  return memo('ML' + riwOf() + (before || ''), () => { const e = prog8(before), sq = seqList(), i = Math.floor(e / 8), L = knownArr().concat(sq.slice(0, i)).map(h => hzG(R, h)); if (e % 8 && sq[i]) L.push(hzPart(R, sq[i], 0, (e % 8) / 8)); return rNorm(L); });
 }
 /* la nouvelle partie du passage. Suivi par versets : la fin n'est pas connue, on prend la longueur du dernier passage (sinon un ثمن) */
 function mutNew(k) {
@@ -1954,15 +1958,24 @@ function mutNew(k) {
   for (let e = e0; e < end;) { const a = e % 8, b = Math.min(8, a + end - e); out.push(hzPart(R, sq[Math.floor(e / 8)], a / 8, b / 8)); e += b - a; }
   return out;
 }
-/* parties du passage : nouveau et/ou révision avec le cheikh */
-function mutPass(k) {
-  const R = QR(riwOf()), kinds = passKinds(), T = [];
+/* une partie du passage : 'new' (nouveau) ou 'rev' (révision avec le cheikh) */
+function mutPass(k, only) {
+  const R = QR(riwOf()), kinds = passKinds().filter(x => x === only), T = [];
   if (kinds.includes('new')) T.push({ n: true, r: mutNew(k) });
   if (kinds.includes('rev')) {
     if (vmOn() && !vmRevHz()) { const g = vmRevStart(); if (g) T.push({ r: [[g, hzG(R, hzOfG(R, g))[1]]] }); }
     else T.push({ r: suggestGroups(k, Math.max(1, C().pass.revN || 1)).map(x => x.n >= 2 ? hzG(R, x.hz) : hzPart(R, x.hz, (x.halves[0] - 1) / 2, x.halves[0] / 2)) });
   }
   return T;
+}
+/* dernier jour, avant aujourd'hui, où chaque hizb a été révisé (seul, en renforcement ou avec le cheikh) */
+function mutSeenDays() {
+  return memo('MS' + todayKey(), () => {
+    const t = todayKey(), m = {}, add = (h, d) => { if (d < t && (!m[h] || d > m[h])) m[h] = d; }, R = QR(riwOf());
+    revHistory().forEach(x => add(x.hz, x.d));
+    Object.keys(S.log).forEach(d => { const p = S.log[d].pass; if (!p) return; (p.rh || []).forEach(h => add(h, d)); if (p.vr && vmOn()) rgs(p.vr).forEach(([a, b]) => { for (let h = hzOfG(R, a); h <= hzOfG(R, b); h++) add(h, d); }); });
+    return m;
+  });
 }
 const mutHalves = (hs, extra) => { const R = QR(riwOf()); return [{ r: hs.map(h => hzPart(R, h.hz, (h.half - 1) / 2, h.half / 2)).concat(extra.map(h => hzG(R, h))) }]; };
 /* état d'une paire : 'c' je confonds, 'h' cachée, 'm' maîtrisée. Une paire maîtrisée revient si la note du hizb passe sous 7 après coup */
@@ -1974,13 +1987,15 @@ function mutSt(p, h) {
 /* cartes : un verset de la partie du jour, et les versets déjà appris qui lui ressemblent (le plus proche d'abord) */
 function mutCards(T) {
   const D = mutData(); if (!D) return null;
-  const R = QR(riwOf()), L = mutLearned(), seen = {}, out = [];
+  const R = QR(riwOf()), L = mutLearned(), seen = {}, out = [], last = mutSeenDays(), old = {};
   T.forEach(t => t.r.forEach(([a, b]) => { for (let g = a; g <= b; g++) {
     if (!D.adj[g] || seen[g] || (!t.n && !rHas(L, g))) continue;
-    const h = hzOfG(R, g), bs = D.adj[g].map(i => { const p = D.p[i], f = p[2] === g; return { p, g: f ? p[3] : p[2], sc: p[4], me: f ? [p[5], p[6], p[7], p[11]] : [p[8], p[9], p[10], p[12]], it: f ? [p[8], p[9], p[10], p[12]] : [p[5], p[6], p[7], p[11]], e: mutSt(p, h) }; }).filter(x => rHas(L, x.g)).sort((x, y) => y.sc - x.sc);
+    const h = hzOfG(R, g), bs = D.adj[g].map(i => { const p = D.p[i], f = p[2] === g; return { p, g: f ? p[3] : p[2], sc: p[4], me: f ? [p[5], p[6], p[7], p[11]] : [p[8], p[9], p[10], p[12]], it: f ? [p[8], p[9], p[10], p[12]] : [p[5], p[6], p[7], p[11]], e: mutSt(p, h) }; }).filter(x => rHas(L, x.g)).sort((x, y) => y.sc - x.sc), d0 = t.n || !isK1() ? null : last[h];
+    if (d0) { const O = old[d0] = old[d0] || mutLearned(d0); if (rHas(O, g)) bs.forEach(x => { x.add = !rHas(O, x.g); }); }
     if (!bs.length || bs.every(x => (seen[x.g] || []).includes(g))) continue; /* paire du même hizb : une seule fois */
     seen[g] = bs.map(x => x.g); const vis = bs.filter(x => x.e !== 'h');
-    out.push({ g, h, n: !!t.n, bs: vis.length ? vis : bs, all: bs, e: !vis.length ? 'h' : vis.some(x => x.e === 'c') ? 'c' : vis.every(x => x.e === 'm') ? 'm' : '' });
+    const e = !vis.length ? 'h' : vis.some(x => x.e === 'c') ? 'c' : vis.every(x => x.e === 'm') ? 'm' : '';
+    out.push({ g, h, n: !!t.n, bs: vis.length ? vis : bs, all: bs, e, add: e !== 'h' && e !== 'm' && vis.some(x => x.add) ? d0 : '' });
   } }));
   return out;
 }
@@ -2007,34 +2022,42 @@ const ICON_INFO = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" st
 /* bouton discret au bas d'une carte ; rien s'il n'y a rien à montrer. parts : fonction, calculée seulement si la riwaya est connue */
 function mutLine(src, k, tit, parts) {
   if (k < todayKey()) return '';
-  V.mut = V.mut || {}; V.mut[src] = { tit, parts };
-  let n = '', c = 0;
-  if (riwOf()) { const L = mutCards(parts()); if (!L || !L.length) return ''; c = L.filter(x => x.e === 'c').length; n = L.filter(x => !x.e).length + c || ''; }
-  return `<button type="button" class="mut-l" data-act="mut-open" data-src="${src}"><span class="mut-i ${c ? 'on' : ''}">${ICON_MUT}</span>${n} ${AR('متشابهات')}</button>`;
+  V.mut = V.mut || {}; V.mut[src] = { tit, parts, neuf: src === 'new' };
+  let n = '', c = 0, plus = 0;
+  if (riwOf()) { const L = mutCards(parts()); if (!L || !L.length) return ''; c = L.filter(x => x.e === 'c').length; plus = L.filter(x => x.add).length; n = L.filter(x => !x.e).length + c || ''; }
+  return `<button type="button" class="mut-l" data-act="mut-open" data-src="${src}"><span class="mut-i ${c ? 'on' : ''}">${ICON_MUT}</span>${n} ${AR('متشابهات')}${plus ? `<span class="mut-p" dir="ltr" data-notr>+${plus}</span>` : ''}</button>`;
+}
+function mutPassLine(x, k) {
+  if (inPause(k, 'pass')) return '';
+  if (x === 'new') return mutLine('new', k, isK1() ? 'Nouveau' : 'Suite de la khatma', () => mutPass(k, 'new'));
+  const g = vmOn() && !vmRevHz() ? [] : suggestGroups(k, Math.max(1, C().pass.revN || 1)).flatMap(z => z.halves.map(h => ({ hz: z.hz, half: h })));
+  return mutLine('prev', k, g.length ? halvesTxt(g) : 'révision', () => mutPass(k, 'rev'));
 }
 function mutCard(D, x, s) {
   const o = s.o === x.g, R = QR(riwOf()), k1 = isK1(), bs = s.a === x.g ? x.bs : x.bs.slice(0, 2), more = x.bs.length - bs.length;
-  const tit = (g, lab, old) => { const [z, a] = saOf(R, g); return `<span class="mv-t"><span class="ar-n" lang="ar">${SNAME[z - 1]}</span><span>verset ${a} · hizb ${hzOfG(R, g)}</span><i class="${old ? 'old' : ''}">${lab}</i></span>`; };
+  const tit = (g, lab, cls) => { const [z, a] = saOf(R, g); return `<span class="mv-t"><span class="ar-n" lang="ar">${SNAME[z - 1]}</span><span>verset ${a} · hizb ${hzOfG(R, g)}</span><i class="${cls || ''}">${lab}</i></span>`; };
   let body = '';
   if (o) {
     const m = mutMain(D, x), same = !m.mk.length && !(m.nx && m.nx.length) && bs.every(b => !b.it[2].length && !(b.it[3] && b.it[3].length));
-    body = `<div class="mt-b"><div class="mv">${mutQ(D, x.g, m.lo, m.hi, m.mk, m.nx)}</div>${bs.map(b => `<div class="mv">${tit(b.g, 'Déjà appris', true)}${mutQ(D, b.g, ...b.it)}</div>`).join('')}${same ? '<p class="hint">Les deux passages sont identiques.</p>' : ''}
+    body = `<div class="mt-b"><div class="mv">${mutQ(D, x.g, m.lo, m.hi, m.mk, m.nx)}</div>${bs.map(b => `<div class="mv">${tit(b.g, b.add ? 'Appris depuis' : 'Déjà appris', b.add ? 'add' : 'old')}${mutQ(D, b.g, ...b.it)}</div>`).join('')}${same ? '<p class="hint">Les deux passages sont identiques.</p>' : ''}
       ${more > 0 ? `<button type="button" class="link" data-act="mut-all" data-g="${x.g}">${more === 1 ? "Voir l'autre" : `Voir les ${more} autres`}</button>` : ''}
       <div class="mut-a"><button type="button" class="mut-b" data-act="mut-set" data-g="${x.g}" data-e="c" aria-pressed="${x.e === 'c'}">${ICON_FLAG}Je confonds</button><button type="button" class="mut-b m" data-act="mut-set" data-g="${x.g}" data-e="m" aria-pressed="${x.e === 'm'}">${ICON_CHECK}Maîtrisé</button><button type="button" class="mut-x" data-act="mut-set" data-g="${x.g}" data-e="h">${x.e === 'h' ? 'Remettre' : ICON_EYE + 'Cacher'}</button></div>
       <button type="button" class="mut-k" data-act="mut-msg" data-g="${x.g}">Signaler une erreur sur ce verset</button></div>`;
   }
   return `<div class="mt ${x.e} ${o ? 'o' : ''}"><button type="button" class="mt-h" data-act="mut-un" data-g="${x.g}" aria-expanded="${o}">${o ? tit(x.g, x.n ? (k1 ? 'Nouveau' : 'À repasser') : 'À réviser', false) : `<span class="mt-s" data-notr><span lang="ar"><bdi dir="rtl">${mutRef(x.g)}</bdi></span><span lang="ar"><bdi dir="rtl">${mutRef(x.bs[0].g)}</bdi>${x.bs.length > 1 ? `<i dir="ltr">+${x.bs.length - 1}</i>` : ''}</span></span><span class="mt-x" lang="ar" data-notr>${mutDeb(D, x)}</span>`}${ICON_CHEV}</button>${body}</div>`;
 }
+const mutAddTit = N => N.every(x => x.add === N[0].add) ? `Ajoutés depuis ta révision du ${fmtDM.format(parseKey(N[0].add))}` : 'Ajoutés depuis ta dernière révision';
 function mutSheet(s) {
-  const head = `<div class="sh-head"><div><h2>${AR('متشابهات')} · <span>${s.tit}</span><span class="beta">Bêta</span></h2><p class="hint">Uniquement les ressemblances avec ce que tu as déjà appris. En couleur, les mots qui changent.</p></div></div>`;
+  const head = `<div class="sh-head"><div><h2>${AR('متشابهات')} · <span>${s.tit}</span><span class="beta">Bêta</span></h2><p class="hint"><span>${s.neuf ? 'Les versets de ton passage qui ressemblent à d\'autres que tu as déjà appris.' : 'Les versets à réviser qui ressemblent à d\'autres que tu as déjà appris. Plus tu avances, plus la liste grandit.'}</span> <span>En couleur, les mots qui changent.</span></p></div></div>`;
   if (!riwOf()) return `${head}<div class="field"><span>Ta riwaya</span><div class="opts"><button type="button" class="opt" data-act="mut-riw" data-v="hafs">Hafs</button><button type="button" class="opt" data-act="mut-riw" data-v="warsh">Warsh</button></div><p class="hint">Pour afficher les versets dans ta riwaya. Tu pourras la changer dans Réglages.</p></div>`;
   const D = s.err ? null : mutData(); /* après un échec, on attend « Réessayer » */
   if (!D) return `${head}<p class="hint">${s.err ? 'Impossible de charger la liste. Vérifie ta connexion.' : 'Chargement…'}</p>${s.err ? '<div class="acts"><button type="button" class="btn" data-act="mut-retry">Réessayer</button></div>' : ''}`;
   const all = mutCards(s.parts()), by = e => all.filter(x => x.e === e), c = by('c'), m = by('m'), r = by(''), h = by('h');
   if (s.f === 'h' && !h.length) s.f = 'all';
+  const N = c.concat(r).filter(x => x.add), O = c.concat(r).filter(x => !x.add);
   const L = l => l.length ? `<div class="mut-L">${l.map(x => mutCard(D, x, s)).join('')}</div>` : '', none = '<p class="hint" style="text-align:center;padding:24px 0">Rien pour le moment.</p>';
   const bt = (k, t, n) => `<button type="button" data-act="mut-f" data-f="${k}" aria-selected="${s.f === k}"><span>${t}</span><em>${n}</em></button>`, mh = '<p class="hint">Ils reviennent si ta note du hizb passe sous 7/10.</p>';
-  const body = s.f === 'c' ? L(c) || none : s.f === 'm' ? (m.length ? mh + L(m) : none) : s.f === 'h' ? L(h) : `${L(c.concat(r)) || (m.length ? '' : none)}${m.length ? `<p class="mut-h"><span>Maîtrisés</span><span>${m.length}</span></p>${mh}${L(m)}` : ''}`;
+  const body = s.f === 'c' ? L(c) || none : s.f === 'm' ? (m.length ? mh + L(m) : none) : s.f === 'h' ? L(h) : `${N.length ? `<p class="mut-h new"><span>${mutAddTit(N)}</span><span>${N.length}</span></p>${L(N)}${O.length ? `<p class="mut-h"><span>Les autres</span><span>${O.length}</span></p>` : ''}${L(O)}` : L(O) || (m.length ? '' : none)}${m.length ? `<p class="mut-h"><span>Maîtrisés</span><span>${m.length}</span></p>${mh}${L(m)}` : ''}`;
   return `${head}<div class="mut-n ${s.i ? 'o' : ''}"><button type="button" data-act="mut-info" aria-expanded="${!!s.i}">${ICON_INFO}<span>Liste pas encore relue par un cheikh</span>${ICON_CHEV}</button>${s.i ? `<div class="mut-d"><p>Cette fonction est en test. Il peut y avoir des erreurs ou des oublis. En cas de doute, reviens au moushaf et à ${TT()}.</p><p><b>Source.</b> <a href="https://github.com/Waqar144/Quran_Mutashabihat_Data" target="_blank" rel="noopener">Quran Mutashabihat Data</a> <span>de Waqar144, d'après le travail du Qari Idrees Al Asim. Texte du Coran du Complexe du Roi Fahd.</span></p><p>Une erreur ? Ouvre le verset, le bouton est en dessous.</p><button type="button" class="link" data-act="mut-msg">Il en manque un ?</button></div>` : ''}</div>
     <div class="seg mut-f">${bt('all', 'Tous', c.length + r.length + m.length)}${bt('c', 'Je confonds', c.length)}${bt('m', 'Maîtrisés', m.length)}</div>${body}
     ${h.length && s.f === 'all' ? `<p class="mut-z"><span>${h.length} caché${h.length > 1 ? 's' : ''}</span><button type="button" class="link" data-act="mut-f" data-f="h">Revoir</button></p>` : ''}`;
@@ -2623,7 +2646,7 @@ function transferSheet() {
    et au plus une fois par jour un résumé d'activité (jours ouverts, objectifs validés). Jamais de nom, de hizb précis ni de notes. */
 const ST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf_h0peNWP3gClSU-cVGRl-RTfeNMNuumggWCRoMGGkAUSnCg/formResponse';
 const ST_F = { id: 756834206, type: 414945839, version: 509973222, pays: 181111970, civ: 2096245128, profil: 675067284, activite: 329273590 };
-const APP_V = '2026.12.3' + (STORE === 'lnthbt-v1' ? '' : '-test');
+const APP_V = '2026.12.4' + (STORE === 'lnthbt-v1' ? '' : '-test');
 const statsOn = () => !!(S.cfg && S.cfg.stats === 'yes');
 function stProfil() {
   const c = C(), g = [c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('new')) && 'cn', c.pass.on && (!c.pass.kinds || c.pass.kinds.includes('rev')) && 'cr', c.rev.on && 'rev', c.wird.on && 'wird'].filter(Boolean);
@@ -2990,7 +3013,7 @@ document.addEventListener('click', e => {
     case 'pal': S.meta = Object.assign({}, S.meta, { pal: b.dataset.v }); save(); applyLook(); renderSheet(); render(); break;
     case 'msg-open': S.meta = Object.assign({}, S.meta, { msgSeen: true }); save(); openSheet({ kind: 'msg', type: 'probleme', text: '', contact: '', tech: true, done: null, err: '' }); break;
     case 'mut-ok': S.meta = Object.assign({}, S.meta, { mutSeen: true }); save(); render(); break;
-    case 'mut-open': { const m = V.mut && V.mut[b.dataset.src]; if (m && !S.meta.mutSeen) { S.meta = Object.assign({}, S.meta, { mutSeen: true }); save(); render(); } if (m) openSheet({ kind: 'mut', tit: m.tit, parts: m.parts, f: 'all', o: 0, a: 0, i: false }); break; }
+    case 'mut-open': { const m = V.mut && V.mut[b.dataset.src]; if (m && !S.meta.mutSeen) { S.meta = Object.assign({}, S.meta, { mutSeen: true }); save(); render(); } if (m) openSheet({ kind: 'mut', tit: m.tit, neuf: m.neuf, parts: m.parts, f: 'all', o: 0, a: 0, i: false }); break; }
     case 'mut-riw': if (!vmOn()) { C().riw = b.dataset.v; S.meta = Object.assign({}, S.meta, { riwAsked: true }); save(); renderSheet(); } break;
     case 'mut-retry': s.err = false; renderSheet(); break;
     case 'mut-f': s.f = b.dataset.f; s.o = 0; renderSheet(); break;
